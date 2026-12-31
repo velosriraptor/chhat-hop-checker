@@ -1,0 +1,12 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-017
+title: Locked Out
+author: D4
+grid:
+###########
+#S...#r...#
+#.##.R....#
+#....######
+#.##.R...K#
+###########
+end

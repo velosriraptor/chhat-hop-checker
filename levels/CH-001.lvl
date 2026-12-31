@@ -1,0 +1,15 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-001
+title: First Flight
+author: D1
+grid:
+######
+#...##
+#..K##
+#....#
+###..#
+#....#
+#S..##
+#.#..#
+######
+end

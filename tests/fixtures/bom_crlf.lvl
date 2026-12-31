@@ -1,0 +1,11 @@
+﻿; Chhat Hop level file (Kanchabaari Games, fictional)
+id: T-001
+title: Fixture with BOM and CRLF
+author: QA
+grid:
+#######
+#S..#.#
+#.#...#
+#...#K#
+#######
+end

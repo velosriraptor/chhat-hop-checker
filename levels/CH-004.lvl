@@ -1,0 +1,16 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-004
+title: Satellite Dish Maze
+author: D4
+grid:
+#############
+#<.#..#..#..#
+#.##..R.v##.#
+#rS#..#..#..#
+#.###~#..#~.#
+#..#.~#..G..#
+##.>.~##.##.#
+#..#.~#.##K.#
+#g.#.##..#..#
+#############
+end

@@ -1,0 +1,13 @@
+﻿; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-003
+title: Monsoon Puddles
+author: D2
+grid:
+##########
+##.#~~~~.#
+#K......##
+#...~..~##
+#...~...~#
+#.#.~.S..#
+##########
+end

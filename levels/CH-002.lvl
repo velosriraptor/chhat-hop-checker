@@ -1,0 +1,13 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-002
+title: Wet Washing Line
+author: D2
+grid:
+#########
+#~~~....#
+###.S##.#
+#.~#~~.K#
+###....##
+#....####
+#########
+end

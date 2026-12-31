@@ -1,0 +1,14 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-022
+title: Neighbour's Roof
+author: D4
+grid:
+############
+#...##.r#..#
+#...#...S..#
+#...#......#
+#S.K#...#..#
+#...#.#..#.#
+#...R......#
+############
+end

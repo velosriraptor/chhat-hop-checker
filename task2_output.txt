@@ -1,0 +1,21 @@
+Grid of CH-001:
+######
+#...##
+#..K##
+#....#
+###..#
+#....#
+#S..##
+#.#..#
+######
+
+Wrong levels:
+  levels/CH-019.lvl - lines have different lengths
+  levels/CH-022.lvl - 2 start tiles
+  levels/CH-026.lvl - 0 kites
+
+Shortest ways:
+  levels/CH-001.lvl - 6 moves (URRUUU)
+  my_levels/MY-1.lvl - 6 moves (RDDRRR)
+  my_levels/MY-2.lvl - 10 moves (RRRRDDLLLL)
+  my_levels/MY-3.lvl - not possible

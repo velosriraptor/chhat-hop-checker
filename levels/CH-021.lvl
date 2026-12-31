@@ -1,0 +1,18 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-021
+title: Slippery Stairwell
+author: D2
+grid:
+#########
+#...S#..#
+#~~~~...#
+#.##....#
+##......#
+#######v#
+#...~...#
+##..~...#
+#...~.v.#
+#...~...#
+#K.#~#~##
+#########
+end

@@ -1,0 +1,15 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-018
+title: Sankranti Morning
+author: D1
+grid:
+############
+#.##..#.S.~#
+#..#.##...~#
+#.K#..##~.~#
+#..#..#.##~#
+#^.R..#v~..#
+#..#.##.~.##
+##.#..<r#..#
+############
+end

@@ -1,0 +1,14 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-012
+title: Pickle Jars Drying
+author: D3
+grid:
+############
+#.#...#..K##
+##S...#..#~#
+#....~#...~#
+#....##...##
+##.^#~>....#
+##....#....#
+############
+end

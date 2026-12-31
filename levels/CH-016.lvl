@@ -1,0 +1,15 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-016
+title: Kite String Tangle
+author: D3
+grid:
+############
+#..#.r..#..#
+##.#..###S.#
+#.KR.^..#<.#
+#.##....#..#
+#..#....#..#
+#.^#....<..#
+#..#..#.#.##
+############
+end

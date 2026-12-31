@@ -1,0 +1,16 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-007
+title: One-Way Stairs
+author: D1
+grid:
+#######
+##S...#
+#...#.#
+#####v#
+#...>.#
+#K....#
+#.#.#.#
+#..#..#
+#.....#
+#######
+end

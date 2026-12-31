@@ -1,0 +1,7 @@
+order,level_id,file,title,author,mechanics,designer_par,designer_difficulty,note
+1,A-01,A-01.lvl,Mini A-01,QA,basic,6,1,fixture
+2,A-02,A-02.lvl,Mini A-02,QA,basic,6,1,fixture
+3,A-03,A-03.lvl,Mini A-03,QA,basic,9,1,fixture
+4,A-04,A-04.lvl,Mini A-04,QA,basic,10,1,fixture
+5,A-06,A-06.lvl,Mini A-06,QA,basic,7,1,fixture
+6,A-07,A-07.lvl,Mini A-07,QA,basic,5,1,fixture

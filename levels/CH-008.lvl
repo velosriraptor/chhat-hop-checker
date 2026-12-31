@@ -1,0 +1,17 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-008
+title: Papad Rows
+author: D2
+grid:
+########
+#....#.#  
+#K....##
+#####^##
+#......#  
+#....#.#
+#..>..##  
+#...#..#
+#......#
+#....S.#
+########
+end

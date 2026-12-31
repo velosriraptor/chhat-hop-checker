@@ -1,0 +1,14 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-011
+title: Green Herring
+author: D4
+grid:
+###########
+#..g..##..#
+#..S#r.#..#
+#......#.K#
+#.#.#..R..#
+#......#..#
+#...#..#..#
+###########
+end

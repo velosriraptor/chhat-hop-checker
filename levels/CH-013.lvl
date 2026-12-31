@@ -1,0 +1,18 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-013
+title: Two Latches
+author: D1
+grid:
+########
+#.#....#
+#..#.Sg#
+####G###
+#.#....#
+##r...##
+#......#
+#.##...#
+####R###
+#.....##
+#.....K#
+########
+end

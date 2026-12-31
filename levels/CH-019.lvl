@@ -1,0 +1,18 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-019
+title: Water Tank Turn
+author: D2
+grid:
+#########
+###~..K.#
+#.....#.#
+##R#####
+#.~~~...#
+#....##.#
+#..#.~~~#
+#.....#.#
+#....S..#
+##....#.#
+#.#r....#
+#########
+end

@@ -1,0 +1,39 @@
+order,level_id,file,title,author,mechanics,designer_par,designer_difficulty,note
+1,CH-001,CH-001.lvl,First Flight,D1,basic,6,1,final
+2,CH-002,CH-002.lvl,Wet Washing Line,D2,wet,5,1,final
+3,CH-003,CH-003.lvl,Monsoon Puddles,D2,wet,7,1,needs art polish
+4,CH-004,CH-004.lvl,Satellite Dish Maze,D4,wet+key+ramp,28,2,final
+5,CH-005,CH-005.lvl,Red Latch,D1,key,9,2,final
+6,CH-006,CH-006.lvl,Pigeon Loft,D3,key,17,2,needs art polish
+7,CH-007,CH-007.lvl,One-Way Stairs,D1,ramp,11,2,final
+8,CH-008,CH-008.lvl,Papad Rows,D2,ramp,13,2,final
+9,CH-009,CH-009.lvl,Tulsi Pot Path,D3,wet+ramp,11,2,needs art polish
+10,CH-010,CH-010.lvl,Clothes Pegs,D2,wet+key,13,3,final
+11,CH-011,CH-011.lvl,Green Herring,D4,key,11,3,final
+12,CH-012,CH-012.lvl,Pickle Jars Drying,D3,wet+ramp,14,3,needs art polish
+13,CH-013,CH-013.lvl,Two Latches,D1,key,17,3,final
+14,CH-014,CH-014.lvl,Rain Gutter Run,D2,wet,18,3,final
+15,CH-015,CH-015.lvl,Blue Door Riddle,D4,wet+key,18,3,needs art polish
+16,CH-016,CH-016.lvl,Kite String Tangle,D3,ramp+key,23,3,final
+17,CH-017,CH-017.lvl,Locked Out,D4,key,15,3,edited after playtest
+18,CH-018,CH-018.lvl,Sankranti Morning,D1,wet+ramp+key,16,3,needs art polish
+19,CH-019,CH-019.lvl,Water Tank Turn,D2,wet+key,17,3,final
+20,CH-020,CH-020.lvl,Three Terraces,D3,wet+key,20,4,final
+21,CH-021,CH-021.lvl,Slippery Stairwell,D2,wet+ramp,16,4,final; old draft kept as backup
+22,CH-022,CH-022.lvl,Neighbour's Roof,D4,key,13,3,final
+23,CH-023,CH-023.lvl,Gully Cricket,D1,wet+key,19,4,final
+24,CH-024,CH-024.lvl,Antenna Alley,D3,wet+ramp,19,4,needs art polish
+25,CH-025,CH-025.lvl,Rainbow Latches,D4,key,26,4,final
+26,CH-026,CH-026.lvl,Lost Kite,D2,wet,13,4,kite sprite moved
+27,CH-027,CH-027.lvl,Dhobi Ghat Roof,D1,wet+ramp+key,21,4,needs art polish
+28,CH-028,CH-028.lvl,Tulsi Pot Path II,D3,wet+ramp,11,4,final
+29,CH-029,CH-029.lvl,Kite Festival,D4,ramp+key,26,4,final
+30,CH-030,CH-030.lvl,Blue Gate Shortcut,D2,key,15,4,added blue gate for art pass
+31,CH-031,CH-031.lvl,Thunder Clouds,D3,wet+key,22,5,final
+32,CH-032,CH-032.lvl,Old City Skyline,D1,wet+ramp+key,20,5,final
+33,CH-033,CH-033.lvl,Down the Ramps,D4,ramp,14,5,ramps flipped in art pass
+34,CH-034,CH-034.lvl,Last Bus Home,D2,wet+ramp+key,32,5,final
+35,CH-035,CH-035.lvl,Mango Tree Edge,D3,wet+key,18,5,final
+36,CH-036,CH-036.lvl,Diwali Rooftops,D4,wet+ramp+key,34,5,needs art polish
+37,CH-037,CH-037.lvl,Whole Mohalla,D1,wet+ramp+key,24,5,final
+38,CH-038,CH-038.lvl,Monsoon Finale,D4,wet+ramp+key,29,5,final

@@ -1,0 +1,17 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+; pack 1, draft 3
+id: CH-025
+title: Rainbow Latches
+author: D4
+grid:
+#############
+#..#..####..#
+##.G..#..#S.#
+#..#..#.bR..#
+#.K#g.#..##r#
+#.##..#.###.#
+####..#..#.##
+##.#..#.##..#
+#..#..B.###.#
+#############
+end

@@ -1,0 +1,15 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-026
+title: Lost Kite
+author: D2
+grid:
+############
+#..~~~#.####
+##.....##..#
+##.#.....#.#
+##...~.....#
+#.##~~.#...#
+#...#......#
+#S#....##..#
+############
+end

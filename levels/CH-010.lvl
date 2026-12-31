@@ -1,0 +1,15 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+; pack 1, draft 3
+id: CH-010
+title: Clothes Pegs
+author: D2
+grid:
+###########
+#r##......#
+#.##..~~..#
+#.~#~~K#..#
+##SR......#
+#..##..#..#
+#..#..#...#
+###########
+end

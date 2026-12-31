@@ -1,0 +1,10 @@
+id: MY-2
+title: Two Turns
+author: me
+grid:
+#######
+#S....#
+#####.#
+#K....#
+#######
+end

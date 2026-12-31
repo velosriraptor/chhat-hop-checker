@@ -1,0 +1,13 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-033
+title: Down the Ramps
+author: D4
+grid:
+###########
+#S..~~~.#.#
+#.#####.#.#
+#.......<K#
+#.#######.#
+#........<#
+###########
+end

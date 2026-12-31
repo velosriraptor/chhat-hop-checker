@@ -1,0 +1,14 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-014
+title: Rain Gutter Run
+author: D2
+grid:
+############
+#.....#~...#
+#...o#.~.#.#
+#..##..~#..#
+#.K#~..##.##
+#...~~#S..##
+#~~~##.#..##
+############
+end

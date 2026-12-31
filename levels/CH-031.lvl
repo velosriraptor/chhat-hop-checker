@@ -1,0 +1,16 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-031
+title: Thunder Clouds
+author: D3
+grid:
+##############
+#.~#..#...#..#
+#.~#..#...#..#
+#.~#..B...##.#
+#g~#.##...#..#
+#..Gb.#..#####
+#.r#..#.~~#~~#
+#S##.##.#.R.K#
+#..#~~#...#..#
+##############
+end

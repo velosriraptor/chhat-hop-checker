@@ -1,0 +1,19 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+; pack 1, draft 3
+id: CH-030
+title: Blue Gate Shortcut
+author: D2
+grid:
+#########
+#K.#...##
+#.......#
+#.......#
+#.......#
+####R####
+#.B..#..#
+#..#..r.#
+#.......#
+#..#S..##
+#.....###
+#########
+end

@@ -1,0 +1,28 @@
+new_order,level_id,title,min_moves,difficulty_score,mechanics,old_order
+1,CH-001,First Flight,6,6.7,basic,1
+2,CH-002,Wet Washing Line,5,10.0,wet,2
+3,CH-003,Monsoon Puddles,7,10.65,wet,3
+4,CH-007,One-Way Stairs,11,14.2,ramp,7
+5,CH-005,Red Latch,9,14.85,key,5
+6,CH-008,Papad Rows,13,17.1,ramp,8
+7,CH-009,Tulsi Pot Path,11,18.1,wet+ramp,9
+8,CH-006,Pigeon Loft,13,18.75,key,6
+9,CH-012,Pickle Jars Drying,16,22.2,wet+ramp,12
+10,CH-010,Clothes Pegs,13,22.4,wet+key,10
+11,CH-021,Slippery Stairwell,16,24.5,wet+ramp,21
+12,CH-011,Green Herring,11,25.15,key,11
+13,CH-013,Two Latches,17,28.3,key,13
+14,CH-024,Antenna Alley,19,29.85,wet+ramp,24
+15,CH-016,Kite String Tangle,20,30.4,ramp+key,16
+16,CH-018,Sankranti Morning,16,30.8,wet+ramp+key,18
+17,CH-027,Dhobi Ghat Roof,21,32.05,wet+ramp+key,27
+18,CH-029,Kite Festival,21,33.6,ramp+key,29
+19,CH-015,Blue Door Riddle,18,33.65,wet+key,15
+20,CH-023,Gully Cricket,19,34.95,wet+key,23
+21,CH-020,Three Terraces,20,36.25,wet+key,20
+22,CH-032,Old City Skyline,23,40.75,wet+ramp+key,32
+23,CH-025,Rainbow Latches,26,41.65,key,25
+24,CH-031,Thunder Clouds,22,46.25,wet+key,31
+25,CH-004,Satellite Dish Maze,28,46.35,wet+key+ramp,4
+26,CH-034,Last Bus Home,32,53.85,wet+ramp+key,34
+27,CH-036,Diwali Rooftops,34,61.1,wet+ramp+key,36

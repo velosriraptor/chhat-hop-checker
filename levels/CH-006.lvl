@@ -1,0 +1,17 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-006
+title: Pigeon Loft
+author: D3
+grid:
+#######
+#K.#..#
+#...#.#
+#.....#
+#.#...#
+#R#####
+#...#r#
+###...#
+##...S#
+##....#
+#######
+end

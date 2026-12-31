@@ -1,0 +1,16 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+; pack 1, draft 3
+id: CH-020
+title: Three Terraces
+author: D3
+grid:
+#############
+#..#...#.R..#
+#..G.....#.~#
+#K.#~~~~~#.~#
+#..#....##S##
+#..#..g..#r##
+#..#....#####
+#..#.....#..#
+#############
+end

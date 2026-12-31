@@ -1,0 +1,16 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-027
+title: Dhobi Ghat Roof
+author: D1
+grid:
+#############
+#v#..R...#.##
+#....#r..##.#
+#K.###...#.S#
+#....#.#.#..#
+#....#...#..#
+#...##~~~##.#
+#....#~..<..#
+#...^#...##.#
+#############
+end

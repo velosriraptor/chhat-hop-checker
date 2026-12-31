@@ -1,0 +1,15 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-023
+title: Gully Cricket
+author: D1
+grid:
+#############
+#.S.#..G....#
+#.~.#.~#~~~~#
+#.~.#..#.#.K#
+#.~r#.g##.#.#
+#.~.#..#.#.##
+#.~.R..#...##
+#...#..#....#
+#############
+end

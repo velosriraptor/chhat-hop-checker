@@ -1,0 +1,16 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+; pack 1, draft 3
+id: CH-015
+title: Blue Door Riddle
+author: D4
+grid:
+############
+#.#..###...#
+#....#.S..##
+#K.#.#.....#
+#..#.#....r#
+#.~###.....#
+#....#..~~~#
+#.#~~R...#.#
+############
+end

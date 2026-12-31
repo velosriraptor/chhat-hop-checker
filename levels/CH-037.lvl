@@ -1,0 +1,15 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-037
+title: Whole Mohalla
+author: D1
+grid:
+#################
+#..#..#..#..v...#
+#..>..#..#...#..#
+##~#..#..#..#.K##
+#.~#..#..#~~..v.#
+#..#gr#~.R....#.#
+#..#.~#..#.....##
+#S##..G..#......#
+#################
+end

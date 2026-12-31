@@ -1,0 +1,17 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+; pack 1, draft 3
+id: CH-035
+title: Mango Tree Edge
+author: D3
+grid:
+#############
+#.......###.#
+#....##.#.#.#
+#.....#.##..#
+#....~..#	.~#
+#....#..R..##
+#....~#.##.~#
+#K...#..##.##
+#.......#S.r#
+#############
+end

@@ -1,0 +1,16 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-032
+title: Old City Skyline
+author: D1
+grid:
+##############
+#...#.~#..#.##
+##.rR..##.#..#
+#..##..#..#.##
+#.g##..#.##..#
+#.~S##.##.#..#
+#.~.#..##.#.K#
+#.~.#..G..#..#
+#...#~~#~.>..#
+##############
+end

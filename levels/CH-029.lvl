@@ -1,0 +1,16 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-029
+title: Kite Festival
+author: D4
+grid:
+#############
+#..#v.#..#.g#
+#..#..##.#S.#
+#..##.<..#r##
+#..#v.#..G..#
+#..##.##.#.##
+####..#.##..#
+#..#..#..####
+#K.R..#..#.##
+#############
+end

@@ -1,0 +1,17 @@
+; Chhat Hop level file (Kanchabaari Games, fictional)
+id: CH-028
+title: Tulsi Pot Path II
+author: D3
+grid:
+########
+#.#..###
+#....###
+#.#~S.##
+#..#...#
+##~~#..#
+###v####
+##.K##.#
+#......#
+#.....##
+########
+end

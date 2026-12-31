@@ -1,0 +1,3297 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Chhat Hop — Kanchabaari Games</title>
+  <style>
+    :root {
+      --sky-top: #17273b;
+      --sky-mid: #27435c;
+      --sky-low: #466173;
+      --horizon: #d58852;
+      --card-bg: #fbf5ea;
+      --card-border: #d9c7ad;
+      --ink: #26201b;
+      --muted: #6c6055;
+      --accent: #e86f1c;
+      --accent-dark: #c5540d;
+      --gold: #f0ad1e;
+      --teal: #2e7ea6;
+      --ok: #268c44;
+      --danger: #c7342e;
+      --shadow: 0 18px 46px rgba(10, 18, 30, 0.42);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --key-r: #d63638;
+      --key-g: #229443;
+      --key-b: #2563eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-low) 84%, var(--horizon) 128%);
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .reduced-motion *,
+    .reduced-motion *::before,
+    .reduced-motion *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+
+    #bg-cv {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      display: none;
+      flex-direction: column;
+      padding: calc(10px + var(--safe-top)) calc(12px + var(--safe-right)) calc(10px + var(--safe-bottom)) calc(12px + var(--safe-left));
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      font-size: 15px;
+      background: #fff9ef;
+      color: var(--ink);
+      border-color: var(--card-border);
+      box-shadow: 0 3px 0 rgba(56, 38, 20, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #ffffff;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #f5862e, var(--accent));
+      color: #fff;
+      border-color: var(--accent-dark);
+      box-shadow: 0 4px 0 #9f4109, 0 10px 22px rgba(232, 111, 28, 0.35);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(180deg, #fa943e, #ee7722);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 250, 240, 0.16);
+      color: #fdf6ea;
+      border-color: rgba(255, 245, 224, 0.3);
+      box-shadow: none;
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(255, 250, 240, 0.26);
+    }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 10px;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-icon.is-off {
+      opacity: 0.55;
+    }
+
+    .btn-icon svg {
+      width: 19px;
+      height: 19px;
+      display: block;
+    }
+
+    /* TITLE SCREEN */
+    #screen-title {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .title-card {
+      max-width: 440px;
+      width: 100%;
+      padding: 28px 24px 24px;
+      border-radius: 26px;
+      background: rgba(21, 35, 53, 0.52);
+      border: 1px solid rgba(255, 240, 214, 0.22);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      color: #fdf6ea;
+    }
+
+    .title-kite {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 6px;
+      display: block;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+      animation: kiteSway 3.6s ease-in-out infinite;
+    }
+
+    @keyframes kiteSway {
+
+      0%,
+      100% {
+        transform: rotate(-6deg) translateY(0);
+      }
+
+      50% {
+        transform: rotate(6deg) translateY(-6px);
+      }
+    }
+
+    .title-heading {
+      margin: 0;
+      font-size: clamp(36px, 8vw, 52px);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: #ffefcf;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .title-sub {
+      margin: 8px 0 22px;
+      font-size: 15px;
+      color: rgba(255, 241, 214, 0.88);
+      line-height: 1.45;
+    }
+
+    .title-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .title-actions .btn-primary {
+      font-size: 18px;
+      padding: 13px 22px;
+    }
+
+    .title-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .title-prefs {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-toggle {
+      font-size: 12px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 249, 236, 0.14);
+      color: #fdf6ea;
+      border: 1px solid rgba(255, 245, 224, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip-toggle[aria-pressed="true"] {
+      background: rgba(240, 173, 30, 0.28);
+      border-color: var(--gold);
+      color: #fff6df;
+    }
+
+    .title-credit {
+      margin-top: 14px;
+      font-size: 12px;
+      color: rgba(255, 235, 200, 0.68);
+    }
+
+    /* LEVEL SELECT */
+    #screen-levels {
+      gap: 10px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 44px;
+      flex-shrink: 0;
+    }
+
+    .topbar-left,
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .topbar-title {
+      margin: 0;
+      font-size: clamp(16px, 3vw, 20px);
+      color: #fdf6ea;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .star-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(21, 35, 53, 0.62);
+      border: 1px solid rgba(240, 173, 30, 0.55);
+      color: #ffe399;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .levels-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 2px 18px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 10px;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .lvl-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--ink);
+      box-shadow: 0 4px 14px rgba(10, 18, 30, 0.25);
+    }
+
+    .lvl-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .lvl-card.done {
+      border-color: #46a35e;
+      background: #f8fcf6;
+    }
+
+    .lvl-card.perfect {
+      border-color: var(--gold);
+      background: #fffbf0;
+    }
+
+    .lvl-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lvl-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: #2e4860;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .lvl-card.perfect .lvl-num {
+      background: #c9860c;
+    }
+
+    .lvl-card.done .lvl-num {
+      background: var(--ok);
+    }
+
+    .lvl-stars {
+      font-size: 15px;
+      letter-spacing: 1px;
+      color: #d5c7b2;
+    }
+
+    .lvl-stars .on {
+      color: #e89f0c;
+    }
+
+    .lvl-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.25;
+      min-height: 2.5em;
+    }
+
+    .lvl-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .mech-tags {
+      display: flex;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .mech-dot {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 6px;
+      font-weight: 700;
+      background: #ede2d0;
+      color: #5b4c3d;
+    }
+
+    .mech-dot.wet {
+      background: #d6eaf8;
+      color: #1f5f8b;
+    }
+
+    .mech-dot.ramp {
+      background: #fae5c3;
+      color: #8c5508;
+    }
+
+    .mech-dot.key {
+      background: #f8d8d6;
+      color: #9c2520;
+    }
+
+    /* GAME SCREEN */
+    #screen-game {
+      gap: 6px;
+      max-width: 1120px;
+      margin: 0 auto;
+      width: 100%;
+      left: 0;
+      right: 0;
+    }
+
+    .hud-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(20, 34, 52, 0.56);
+      border: 1px solid rgba(255, 240, 214, 0.22);
+      border-radius: 14px;
+      padding: 6px 12px;
+      color: #fdf6ea;
+      backdrop-filter: blur(6px);
+      flex-shrink: 0;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hud-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      font-size: 13px;
+      color: rgba(255, 241, 214, 0.8);
+    }
+
+    .hud-stat strong {
+      font-size: 18px;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-stars {
+      font-size: 18px;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.24);
+    }
+
+    .hud-stars .on {
+      color: #ffcb45;
+      text-shadow: 0 0 8px rgba(255, 203, 69, 0.45);
+    }
+
+    .keys-hud {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .key-slot {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .key-slot.held {
+      border-style: solid;
+      background: rgba(255, 252, 245, 0.94);
+      transform: scale(1.08);
+      box-shadow: 0 0 10px rgba(255, 235, 170, 0.55);
+    }
+
+    .key-slot svg {
+      width: 15px;
+      height: 15px;
+      opacity: 0.28;
+    }
+
+    .key-slot.held svg {
+      opacity: 1;
+    }
+
+    .toast {
+      align-self: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(18, 29, 44, 0.88);
+      border: 1px solid rgba(255, 230, 170, 0.4);
+      color: #fff3d4;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 0;
+      max-width: 96%;
+      text-align: center;
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .toast.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.err {
+      border-color: #ef7d75;
+      color: #ffd9d6;
+    }
+
+    .board-stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #cv {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      touch-action: none;
+      filter: drop-shadow(0 16px 32px rgba(8, 16, 28, 0.45));
+    }
+
+    .controls-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding-top: 2px;
+    }
+
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 52px);
+      grid-template-rows: repeat(2, 46px);
+      gap: 6px;
+      touch-action: none;
+    }
+
+    .dpad-btn {
+      border-radius: 13px;
+      background: rgba(251, 245, 234, 0.92);
+      color: var(--ink);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 3px 0 rgba(36, 24, 14, 0.25);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .dpad-btn:hover {
+      background: #fff;
+    }
+
+    .dpad-btn.hint-glow {
+      background: #ffe08a;
+      border-color: #e09100;
+      box-shadow: 0 0 0 3px rgba(255, 208, 70, 0.55), 0 3px 0 rgba(130, 82, 0, 0.35);
+      animation: hintPulse 1s ease-in-out infinite;
+    }
+
+    @keyframes hintPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.07);
+      }
+    }
+
+    .dpad-u {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .dpad-l {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .dpad-d {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .dpad-r {
+      grid-column: 3;
+      grid-row: 2;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .action-stack .btn {
+      padding: 8px 14px;
+      font-size: 13px;
+      min-width: 96px;
+    }
+
+    /* MODALS (Complete / Pause / Load & Replay) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(10, 19, 32, 0.62);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 24px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      color: var(--ink);
+    }
+
+    .modal-card h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      text-align: center;
+    }
+
+    .modal-sub {
+      margin: 0 0 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .complete-stars {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      font-size: 46px;
+      line-height: 1;
+      margin: 6px 0 10px;
+      color: #ddd0bc;
+    }
+
+    .complete-stars span.on {
+      color: var(--gold);
+      text-shadow: 0 4px 12px rgba(240, 173, 30, 0.45);
+      animation: starPop 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+    }
+
+    .complete-stars span:nth-child(2).on {
+      animation-delay: 0.14s;
+    }
+
+    .complete-stars span:nth-child(3).on {
+      animation-delay: 0.28s;
+    }
+
+    @keyframes starPop {
+      0% {
+        transform: scale(0.3) rotate(-18deg);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+      }
+    }
+
+    .score-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #f1e7d5;
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .score-box .lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .score-box .val {
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .badge-best {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dff5e4;
+      color: #1c6b34;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 0 auto 10px;
+    }
+
+    .path-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 6px 8px;
+      margin-bottom: 14px;
+    }
+
+    .path-box code {
+      flex: 1;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 12px;
+      word-break: break-all;
+      max-height: 44px;
+      overflow-y: auto;
+    }
+
+    .modal-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-btns-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      background: #f1e7d5;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: #b8aa98;
+      border: none;
+      padding: 0;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.16s ease;
+    }
+
+    .switch[aria-checked="true"] {
+      background: var(--ok);
+    }
+
+    .switch[aria-checked="true"]::after {
+      transform: translateX(20px);
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+      padding: 10px;
+      background: #f1e7d5;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-item svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Load / Replay modal fields */
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 10px 0 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .modal-card textarea,
+    .modal-card input[type="text"] {
+      width: 100%;
+      border: 1.5px solid var(--card-border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: #fff;
+      color: var(--ink);
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 12.5px;
+    }
+
+    .modal-card textarea {
+      height: 138px;
+      resize: vertical;
+    }
+
+    .modal-card input[type="file"] {
+      font-size: 13px;
+      width: 100%;
+    }
+
+    .form-msg {
+      min-height: 18px;
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .form-msg.ok {
+      color: var(--ok);
+    }
+
+    #confetti-cv {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 19;
+      pointer-events: none;
+    }
+
+    /* Responsive polish */
+    @media (min-width: 780px) {
+      .controls-bar {
+        position: fixed;
+        right: max(18px, var(--safe-right));
+        bottom: max(18px, var(--safe-bottom));
+        background: rgba(20, 34, 52, 0.42);
+        border: 1px solid rgba(255, 240, 214, 0.18);
+        padding: 10px 12px;
+        border-radius: 18px;
+        backdrop-filter: blur(6px);
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .action-stack {
+        flex-direction: row;
+      }
+
+      .action-stack .btn {
+        min-width: 0;
+        padding: 7px 10px;
+        font-size: 12px;
+      }
+
+      .dpad {
+        grid-template-columns: repeat(3, 42px);
+        grid-template-rows: repeat(2, 38px);
+        gap: 5px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hud-strip {
+        padding: 5px 9px;
+        gap: 6px;
+      }
+
+      .hud-group {
+        gap: 9px;
+      }
+
+      .hud-stat strong {
+        font-size: 16px;
+      }
+
+      .dpad {
+        grid-template-columns: repeat(3, 50px);
+        grid-template-rows: repeat(2, 44px);
+      }
+
+      .action-stack .btn {
+        min-width: 82px;
+        padding: 8px 10px;
+        font-size: 12.5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="bg-cv" aria-hidden="true"></canvas>
+  <canvas id="confetti-cv" aria-hidden="true"></canvas>
+
+  <!-- TITLE SCREEN -->
+  <section id="screen-title" class="screen active" aria-label="Chhat Hop Title Screen">
+    <div class="title-card">
+      <svg class="title-kite" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 8 L88 46 L50 82 L12 46 Z" fill="#e8590c" stroke="#fff3d6" stroke-width="3" />
+        <path d="M50 8 L88 46 L50 46 Z" fill="#f59f00" />
+        <path d="M50 46 L12 46 L50 82 Z" fill="#d63638" />
+        <line x1="50" y1="8" x2="50" y2="82" stroke="#ffecc2" stroke-width="2.5" />
+        <path d="M12 46 Q50 30 88 46" fill="none" stroke="#ffecc2" stroke-width="2.5" />
+        <path d="M50 82 L41 96 L59 96 Z" fill="#f59f00" stroke="#fff3d6" stroke-width="2" />
+      </svg>
+      <h1 class="title-heading">Chhat Hop</h1>
+      <p class="title-sub">Hop across monsoon rooftops in Indore to catch the swaying kite. Wet roofs slide, ramps go
+        one way, and shaped keys open gates.</p>
+      <div class="title-actions">
+        <button id="btn-play" class="btn btn-primary" type="button">Play</button>
+        <div class="title-row">
+          <button id="btn-open-levels" class="btn" type="button">Levels</button>
+          <button id="btn-open-load-title" class="btn" type="button">Load / Replay</button>
+        </div>
+      </div>
+      <div class="title-prefs">
+        <button id="chip-music" class="chip-toggle" type="button" aria-pressed="true">Music &amp; Rain</button>
+        <button id="chip-sfx" class="chip-toggle" type="button" aria-pressed="true">Effects</button>
+        <button id="chip-motion" class="chip-toggle" type="button" aria-pressed="false">Reduced Motion</button>
+      </div>
+      <div class="title-credit">Kanchabaari Games (fictional) · Works offline</div>
+    </div>
+  </section>
+
+  <!-- LEVEL SELECT -->
+  <section id="screen-levels" class="screen" aria-label="Level Select">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button id="btn-levels-back" class="btn btn-ghost btn-icon" type="button" aria-label="Back to title">←</button>
+        <h2 class="topbar-title">Select Rooftop</h2>
+      </div>
+      <div class="topbar-right">
+        <div id="total-stars" class="star-pill">★ 0 / 0</div>
+        <button id="btn-open-load-levels" class="btn btn-ghost" type="button"
+          style="padding:7px 11px;font-size:13px;">Load .lvl</button>
+      </div>
+    </div>
+    <div class="levels-scroll">
+      <div id="levels-grid" class="levels-grid"></div>
+    </div>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="screen-game" class="screen" aria-label="Game">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button id="btn-game-levels" class="btn btn-ghost btn-icon" type="button" aria-label="Level select"
+          title="Levels">☰</button>
+        <h2 id="game-title" class="topbar-title">Level 1</h2>
+      </div>
+      <div class="topbar-right">
+        <button id="btn-mute-sfx" class="btn btn-ghost btn-icon" type="button" aria-label="Toggle sound effects"
+          title="Effects"></button>
+        <button id="btn-mute-music" class="btn btn-ghost btn-icon" type="button" aria-label="Toggle music and rain"
+          title="Music & Rain"></button>
+        <button id="btn-pause" class="btn btn-ghost btn-icon" type="button" aria-label="Pause"
+          title="Pause (Esc)">❚❚</button>
+      </div>
+    </div>
+
+    <div class="hud-strip">
+      <div class="hud-group">
+        <div class="hud-stat">Moves <strong id="hud-moves">0</strong></div>
+        <div class="hud-stat">Par <strong id="hud-par">-</strong></div>
+        <div id="hud-stars" class="hud-stars" aria-label="Projected stars"><span>★</span><span>★</span><span>★</span>
+        </div>
+      </div>
+      <div class="hud-group">
+        <span class="hud-stat" style="font-size:12px;">Keys</span>
+        <div class="keys-hud" aria-label="Keys held">
+          <span class="key-slot" id="slot-r" title="Red diamond key">
+            <svg viewBox="0 0 24 24">
+              <polygon points="12,2 22,12 12,22 2,12" fill="#d63638" stroke="#7f1618" stroke-width="2" />
+            </svg>
+          </span>
+          <span class="key-slot" id="slot-g" title="Green circle key">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" fill="#229443" stroke="#114d23" stroke-width="2" />
+            </svg>
+          </span>
+          <span class="key-slot" id="slot-b" title="Blue triangle key">
+            <svg viewBox="0 0 24 24">
+              <polygon points="12,3 22,20 2,20" fill="#2563eb" stroke="#12307a" stroke-width="2" />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div id="board-stage" class="board-stage">
+      <canvas id="cv" width="480" height="360" aria-label="Chhat Hop rooftop puzzle board"></canvas>
+    </div>
+
+    <div class="controls-bar">
+      <div class="dpad" aria-label="Directional controls">
+        <button class="dpad-btn dpad-u" data-dir="U" type="button" aria-label="Move up">▲</button>
+        <button class="dpad-btn dpad-l" data-dir="L" type="button" aria-label="Move left">◀</button>
+        <button class="dpad-btn dpad-d" data-dir="D" type="button" aria-label="Move down">▼</button>
+        <button class="dpad-btn dpad-r" data-dir="R" type="button" aria-label="Move right">▶</button>
+      </div>
+      <div class="action-stack">
+        <button id="btn-undo" class="btn" type="button" title="Undo (Z)">↶ Undo</button>
+        <button id="btn-restart" class="btn" type="button" title="Restart (R / Backspace)">↻ Restart</button>
+        <button id="btn-hint" class="btn" type="button" title="Hint (H)">✦ Hint</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEVEL COMPLETE MODAL -->
+  <div id="modal-complete" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="complete-heading">
+    <div class="modal-card" style="text-align:center;">
+      <h2 id="complete-heading">Kite Caught!</h2>
+      <p id="complete-sub" class="modal-sub"></p>
+      <div id="complete-stars" class="complete-stars" aria-label="Stars earned">
+        <span>★</span><span>★</span><span>★</span>
+      </div>
+      <div id="complete-best" class="badge-best" style="display:none;">New Best!</div>
+      <div class="score-box">
+        <div>
+          <div class="lbl">Moves</div>
+          <div id="comp-moves" class="val">0</div>
+        </div>
+        <div>
+          <div class="lbl">Par</div>
+          <div id="comp-par" class="val">-</div>
+        </div>
+        <div>
+          <div class="lbl">Best</div>
+          <div id="comp-best" class="val">-</div>
+        </div>
+      </div>
+      <div class="path-box">
+        <code id="comp-path">-</code>
+        <button id="btn-copy-path" class="btn" type="button" style="padding:5px 9px;font-size:12px;">Copy</button>
+      </div>
+      <div class="modal-btns">
+        <button id="btn-next" class="btn btn-primary" type="button">Next Level →</button>
+        <div class="modal-btns-row">
+          <button id="btn-comp-retry" class="btn" type="button">Play Again</button>
+          <button id="btn-comp-levels" class="btn" type="button">Levels</button>
+        </div>
+        <button id="btn-comp-watch" class="btn" type="button" style="font-size:13px;">Replay My Path</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSE MODAL -->
+  <div id="modal-pause" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pause-heading">
+    <div class="modal-card">
+      <h2 id="pause-heading">Paused</h2>
+      <p id="pause-sub" class="modal-sub"></p>
+      <div class="modal-btns">
+        <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+        <div class="modal-btns-row">
+          <button id="btn-pause-restart" class="btn" type="button">Restart</button>
+          <button id="btn-pause-levels" class="btn" type="button">Levels</button>
+        </div>
+        <button id="btn-pause-load" class="btn" type="button">Load .lvl / Replay Path</button>
+        <div class="toggle-row">
+          <span>Music &amp; Soft Rain</span>
+          <button id="sw-music" class="switch" type="button" role="switch" aria-checked="true"
+            aria-label="Music and rain"></button>
+        </div>
+        <div class="toggle-row">
+          <span>Sound Effects</span>
+          <button id="sw-sfx" class="switch" type="button" role="switch" aria-checked="true"
+            aria-label="Sound effects"></button>
+        </div>
+        <div class="toggle-row">
+          <span>Reduced Motion</span>
+          <button id="sw-motion" class="switch" type="button" role="switch" aria-checked="false"
+            aria-label="Reduced motion"></button>
+        </div>
+        <button id="btn-pause-title" class="btn" type="button" style="font-size:13px;">Title Screen</button>
+      </div>
+      <div class="legend-grid" aria-label="Tile legend">
+        <div class="legend-item">
+          <svg viewBox="0 0 24 24">
+            <polygon points="12,2 22,12 12,22 2,12" fill="#d63638" />
+          </svg>
+          Red key / gate (◆)
+        </div>
+        <div class="legend-item">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" fill="#229443" />
+          </svg>
+          Green key / gate (●)
+        </div>
+        <div class="legend-item">
+          <svg viewBox="0 0 24 24">
+            <polygon points="12,3 22,20 2,20" fill="#2563eb" />
+          </svg>
+          Blue key / gate (▲)
+        </div>
+        <div class="legend-item">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="4" fill="#d9932f" />
+            <path d="M9 7l7 5-7 5" fill="none" stroke="#fff" stroke-width="2.5" />
+          </svg>
+          One-way ramp
+        </div>
+        <div class="legend-item">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="6" fill="#6fb0d8" />
+            <path d="M6 12q3-3 6 0t6 0" fill="none" stroke="#fff" stroke-width="2" />
+          </svg>
+          Wet roof (slide)
+        </div>
+        <div class="legend-item">
+          <svg viewBox="0 0 24 24">
+            <polygon points="12,2 21,11 12,20 3,11" fill="#e8590c" stroke="#f59f00" stroke-width="1.5" />
+          </svg>
+          Kite (goal)
+        </div>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--muted);text-align:center;">
+        Arrows / WASD / Swipe · <b>Z</b> Undo · <b>H</b> Hint · <b>R</b> Restart · <b>Esc</b> Pause
+      </p>
+    </div>
+  </div>
+
+  <!-- LOAD / REPLAY MODAL -->
+  <div id="modal-load" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="load-heading">
+    <div class="modal-card">
+      <h2 id="load-heading">Load .lvl &amp; Replay Path</h2>
+      <p class="modal-sub">Everything runs locally in your browser — nothing is uploaded.</p>
+      <label class="field-label" for="file-input">Open a .lvl file</label>
+      <input type="file" id="file-input" accept=".lvl,.txt">
+
+      <label class="field-label" for="lvl-src">Level text (drop a file or paste here)</label>
+      <textarea id="lvl-src" spellcheck="false"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button id="btn-load-text" class="btn btn-primary" type="button" style="flex:1;">Load Level</button>
+        <button id="btn-use-current" class="btn" type="button">Copy Current</button>
+      </div>
+
+      <label class="field-label" for="path-input">Replay a path (example: RRDL)</label>
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="path-input" placeholder="e.g. RRDLU">
+        <button id="btn-replay-path" class="btn" type="button">Replay</button>
+      </div>
+      <div id="load-msg" class="form-msg" role="status"></div>
+      <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+        <button id="btn-load-close" class="btn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="rules.js"></script>
+  <script src="levels.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var R = window.HopRules;
+      var PACK = Array.isArray(window.CHHAT_LEVELS) ? window.CHHAT_LEVELS : [];
+      var STORAGE_KEY = "chhat_hop_save_v1";
+
+      var KEY_INFO = {
+        r: { name: "red", color: "#d63638", light: "#ff8c8e", dark: "#7f1618", shape: "diamond" },
+        g: { name: "green", color: "#229443", light: "#7be098", dark: "#114d23", shape: "circle" },
+        b: { name: "blue", color: "#2563eb", light: "#8db4ff", dark: "#12307a", shape: "triangle" }
+      };
+
+      /* -------------------- Persistent state -------------------- */
+      var prefersReduced = false;
+      try { prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { }
+
+      var save = loadSave();
+      function loadSave() {
+        var base = { progress: {}, musicMuted: false, sfxMuted: false, reducedMotion: prefersReduced, lastIndex: 0 };
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return base;
+          var parsed = JSON.parse(raw);
+          return {
+            progress: parsed.progress && typeof parsed.progress === "object" ? parsed.progress : {},
+            musicMuted: !!parsed.musicMuted,
+            sfxMuted: !!parsed.sfxMuted,
+            reducedMotion: typeof parsed.reducedMotion === "boolean" ? parsed.reducedMotion : prefersReduced,
+            lastIndex: typeof parsed.lastIndex === "number" ? parsed.lastIndex : 0
+          };
+        } catch (e) {
+          return base;
+        }
+      }
+      function persist() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(save)); } catch (e) { }
+      }
+
+      /* -------------------- Game state -------------------- */
+      var currentScreen = "title";
+      var currentLevelIdx = 0;       // index in PACK, or -1 for custom loaded level
+      var activeMeta = null;         // pack entry or custom descriptor
+      var level = null;              // parsed by HopRules.parseLevel
+      var state = null;              // {x, y, keys, moves, goal, path}
+      var history = [];
+      var facing = "R";
+      var hintDir = null;
+      var replayTimer = null;
+      var isReplaying = false;
+      var lastMoveTime = 0;
+      var toastTimer = null;
+
+      /* -------------------- DOM refs -------------------- */
+      var bgCv = document.getElementById("bg-cv"), bgCtx = bgCv.getContext("2d");
+      var cfCv = document.getElementById("confetti-cv"), cfCtx = cfCv.getContext("2d");
+      var cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+      var boardStage = document.getElementById("board-stage");
+      var toastEl = document.getElementById("toast");
+
+      var screens = {
+        title: document.getElementById("screen-title"),
+        levels: document.getElementById("screen-levels"),
+        game: document.getElementById("screen-game")
+      };
+      var modals = {
+        complete: document.getElementById("modal-complete"),
+        pause: document.getElementById("modal-pause"),
+        load: document.getElementById("modal-load")
+      };
+
+      /* -------------------- Web Audio Engine (100% synthesized) -------------------- */
+      var Audio = (function () {
+        var ac = null, sfxGain = null, musicGain = null, rainNode = null, droneOsc = [], tuneTimer = null;
+        var unlocked = false, noiseBuf = null;
+        var stepIdx = 0;
+
+        // Gentle D-major pentatonic / monsoon evening melody (Hz, 0 = rest)
+        var MELODY = [
+          293.66, 0, 369.99, 440.00, 0, 329.63, 293.66, 0,
+          440.00, 493.88, 587.33, 0, 493.88, 440.00, 369.99, 0,
+          329.63, 0, 369.99, 440.00, 329.63, 0, 293.66, 0,
+          220.00, 0, 293.66, 369.99, 440.00, 0, 293.66, 0
+        ];
+        var BASS = [
+          146.83, 0, 0, 0, 110.00, 0, 0, 0,
+          146.83, 0, 0, 0, 123.47, 0, 0, 0
+        ];
+
+        function makePinkNoise(ctx) {
+          var len = Math.floor(ctx.sampleRate * 2.5);
+          var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          var data = buf.getChannelData(0);
+          var b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (var i = 0; i < len; i++) {
+            var white = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + white * 0.0555179;
+            b1 = 0.99332 * b1 + white * 0.0750759;
+            b2 = 0.96900 * b2 + white * 0.1538520;
+            b3 = 0.86650 * b3 + white * 0.3104856;
+            b4 = 0.55000 * b4 + white * 0.5329522;
+            b5 = -0.7616 * b5 - white * 0.0168980;
+            data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.055;
+            b6 = white * 0.115926;
+          }
+          return buf;
+        }
+
+        function ensureAmbience() {
+          if (!ac || rainNode) return;
+          noiseBuf = makePinkNoise(ac);
+
+          // Soft monsoon rain loop
+          rainNode = ac.createBufferSource();
+          rainNode.buffer = noiseBuf;
+          rainNode.loop = true;
+          var bp = ac.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.value = 880;
+          bp.Q.value = 0.55;
+          var lp = ac.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.value = 2100;
+          var rGain = ac.createGain();
+          rGain.gain.value = 0.42;
+          rainNode.connect(bp);
+          bp.connect(lp);
+          lp.connect(rGain);
+          rGain.connect(musicGain);
+          rainNode.start();
+
+          // Subtle warm tanpura-style drone (D2 + A2)
+          [73.42, 110.0].forEach(function (freq, idx) {
+            var o = ac.createOscillator();
+            var g = ac.createGain();
+            var f = ac.createBiquadFilter();
+            o.type = "triangle";
+            o.frequency.value = freq;
+            f.type = "lowpass";
+            f.frequency.value = 320;
+            g.gain.value = idx === 0 ? 0.032 : 0.018;
+            o.connect(f);
+            f.connect(g);
+            g.connect(musicGain);
+            o.start();
+            droneOsc.push(o);
+          });
+
+          // Gentle pentatonic pluck loop
+          tuneTimer = setInterval(function () {
+            if (!ac || ac.state !== "running" || save.musicMuted) return;
+            var now = ac.currentTime;
+            var m = MELODY[stepIdx % MELODY.length];
+            var b = BASS[Math.floor(stepIdx / 2) % BASS.length];
+            if (m) pluck(m, now, 0.085, 0.75, "sine");
+            if (b && stepIdx % 2 === 0) pluck(b, now, 0.06, 1.35, "triangle");
+            stepIdx++;
+          }, 430);
+        }
+
+        function pluck(freq, t, vol, dur, type) {
+          var o = ac.createOscillator();
+          var o2 = ac.createOscillator();
+          var g = ac.createGain();
+          o.type = type || "triangle";
+          o.frequency.setValueAtTime(freq, t);
+          o2.type = "sine";
+          o2.frequency.setValueAtTime(freq * 2, t);
+          var g2 = ac.createGain();
+          g2.gain.value = 0.22;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(vol, t + 0.018);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          o.connect(g);
+          o2.connect(g2);
+          g2.connect(g);
+          g.connect(musicGain);
+          o.start(t);
+          o2.start(t);
+          o.stop(t + dur + 0.05);
+          o2.stop(t + dur + 0.05);
+        }
+
+        function unlock() {
+          try {
+            if (!ac) {
+              var AC = window.AudioContext || window.webkitAudioContext;
+              if (!AC) return;
+              ac = new AC();
+              sfxGain = ac.createGain();
+              musicGain = ac.createGain();
+              sfxGain.connect(ac.destination);
+              musicGain.connect(ac.destination);
+              sync();
+              ensureAmbience();
+            }
+            if (ac.state === "suspended") ac.resume().catch(function () { });
+            unlocked = true;
+          } catch (e) { }
+        }
+
+        function sync() {
+          if (!ac) return;
+          var t = ac.currentTime;
+          sfxGain.gain.setTargetAtTime(save.sfxMuted ? 0 : 0.72, t, 0.04);
+          musicGain.gain.setTargetAtTime(save.musicMuted ? 0 : 0.52, t, 0.08);
+        }
+
+        function play(kind) {
+          if (!unlocked || !ac || save.sfxMuted) return;
+          try {
+            if (ac.state === "suspended") ac.resume().catch(function () { });
+            var t = ac.currentTime;
+
+            if (kind === "hop") {
+              var o = ac.createOscillator(), g = ac.createGain();
+              o.type = "triangle";
+              o.frequency.setValueAtTime(190, t);
+              o.frequency.exponentialRampToValueAtTime(340, t + 0.08);
+              o.frequency.exponentialRampToValueAtTime(160, t + 0.14);
+              g.gain.setValueAtTime(0.001, t);
+              g.gain.linearRampToValueAtTime(0.24, t + 0.015);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+              o.connect(g); g.connect(sfxGain);
+              o.start(t); o.stop(t + 0.16);
+            } else if (kind === "slide") {
+              if (!noiseBuf) noiseBuf = makePinkNoise(ac);
+              var ns = ac.createBufferSource();
+              ns.buffer = noiseBuf;
+              var f = ac.createBiquadFilter();
+              f.type = "bandpass";
+              f.frequency.setValueAtTime(700, t);
+              f.frequency.exponentialRampToValueAtTime(1750, t + 0.12);
+              f.frequency.exponentialRampToValueAtTime(620, t + 0.28);
+              f.Q.value = 1.6;
+              var g = ac.createGain();
+              g.gain.setValueAtTime(0.001, t);
+              g.gain.linearRampToValueAtTime(0.75, t + 0.04);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+              ns.connect(f); f.connect(g); g.connect(sfxGain);
+              ns.start(t); ns.stop(t + 0.32);
+            } else if (kind === "key") {
+              [587.33, 739.99, 880.0, 1174.66].forEach(function (freq, i) {
+                var o = ac.createOscillator(), g = ac.createGain();
+                var st = t + i * 0.045;
+                o.type = "sine";
+                o.frequency.setValueAtTime(freq, st);
+                g.gain.setValueAtTime(0.001, st);
+                g.gain.linearRampToValueAtTime(0.18, st + 0.012);
+                g.gain.exponentialRampToValueAtTime(0.001, st + 0.34);
+                o.connect(g); g.connect(sfxGain);
+                o.start(st); o.stop(st + 0.36);
+              });
+            } else if (kind === "gate") {
+              // Metallic click + warm open fifth
+              var c = ac.createOscillator(), cg = ac.createGain();
+              c.type = "square";
+              c.frequency.setValueAtTime(520, t);
+              c.frequency.exponentialRampToValueAtTime(160, t + 0.06);
+              cg.gain.setValueAtTime(0.09, t);
+              cg.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+              c.connect(cg); cg.connect(sfxGain);
+              c.start(t); c.stop(t + 0.09);
+              [293.66, 440.0].forEach(function (freq) {
+                var o = ac.createOscillator(), g = ac.createGain();
+                o.type = "triangle";
+                o.frequency.setValueAtTime(freq, t + 0.04);
+                g.gain.setValueAtTime(0.001, t + 0.04);
+                g.gain.linearRampToValueAtTime(0.14, t + 0.07);
+                g.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+                o.connect(g); g.connect(sfxGain);
+                o.start(t + 0.04); o.stop(t + 0.44);
+              });
+            } else if (kind === "blocked") {
+              var o = ac.createOscillator(), g = ac.createGain();
+              o.type = "triangle";
+              o.frequency.setValueAtTime(145, t);
+              o.frequency.exponentialRampToValueAtTime(68, t + 0.11);
+              g.gain.setValueAtTime(0.001, t);
+              g.gain.linearRampToValueAtTime(0.26, t + 0.01);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+              o.connect(g); g.connect(sfxGain);
+              o.start(t); o.stop(t + 0.14);
+            } else if (kind === "win") {
+              [293.66, 369.99, 440.0, 587.33, 739.99, 880.0].forEach(function (freq, i) {
+                var o = ac.createOscillator(), g = ac.createGain();
+                var st = t + i * 0.075;
+                o.type = i < 3 ? "triangle" : "sine";
+                o.frequency.setValueAtTime(freq, st);
+                g.gain.setValueAtTime(0.001, st);
+                g.gain.linearRampToValueAtTime(0.19, st + 0.02);
+                g.gain.exponentialRampToValueAtTime(0.001, st + 0.65);
+                o.connect(g); g.connect(sfxGain);
+                o.start(st); o.stop(st + 0.68);
+              });
+            } else if (kind === "ui") {
+              var o = ac.createOscillator(), g = ac.createGain();
+              o.type = "sine";
+              o.frequency.setValueAtTime(520, t);
+              o.frequency.exponentialRampToValueAtTime(680, t + 0.04);
+              g.gain.setValueAtTime(0.001, t);
+              g.gain.linearRampToValueAtTime(0.08, t + 0.006);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
+              o.connect(g); g.connect(sfxGain);
+              o.start(t); o.stop(t + 0.06);
+            }
+          } catch (e) { }
+        }
+
+        return { unlock: unlock, play: play, sync: sync };
+      })();
+
+      /* -------------------- Helpers -------------------- */
+      function starsFor(moves, par) {
+        if (!par || par <= 0) return 3;
+        if (moves <= par) return 3;
+        if (moves <= par + 3) return 2;
+        return 1;
+      }
+
+      function nextUnfinishedIndex() {
+        for (var i = 0; i < PACK.length; i++) {
+          if (!save.progress[PACK[i].id]) return i;
+        }
+        return Math.min(Math.max(0, save.lastIndex), Math.max(0, PACK.length - 1));
+      }
+
+      function showToast(text, isErr, duration) {
+        clearTimeout(toastTimer);
+        if (!text) { toastEl.classList.remove("show", "err"); toastEl.textContent = ""; return; }
+        toastEl.textContent = text;
+        toastEl.classList.add("show");
+        toastEl.classList.toggle("err", !!isErr);
+        if (duration !== 0) {
+          toastTimer = setTimeout(function () { toastEl.classList.remove("show", "err"); }, duration || 2200);
+        }
+      }
+
+      function showScreen(name) {
+        currentScreen = name;
+        Object.keys(screens).forEach(function (k) { screens[k].classList.toggle("active", k === name); });
+        closeAllModals();
+        if (name === "levels") renderLevelSelect();
+        if (name === "game") { resizeBoard(); drawAll(); }
+      }
+
+      function openModal(name) {
+        closeAllModals();
+        if (modals[name]) modals[name].classList.add("active");
+        if (name === "pause") {
+          document.getElementById("pause-sub").textContent = activeMeta ? (activeMeta.id + " · " + activeMeta.title) : "";
+          syncPrefUI();
+        }
+      }
+      function closeAllModals() {
+        Object.keys(modals).forEach(function (k) { modals[k].classList.remove("active"); });
+      }
+      function anyModalOpen() {
+        return Object.keys(modals).some(function (k) { return modals[k].classList.contains("active"); });
+      }
+
+      function iconSvg(kind) {
+        if (kind === "sfxOn") return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>';
+        if (kind === "sfxOff") return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+        if (kind === "musicOn") return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg>';
+      }
+
+      function syncPrefUI() {
+        document.body.classList.toggle("reduced-motion", save.reducedMotion);
+        document.getElementById("chip-music").setAttribute("aria-pressed", String(!save.musicMuted));
+        document.getElementById("chip-sfx").setAttribute("aria-pressed", String(!save.sfxMuted));
+        document.getElementById("chip-motion").setAttribute("aria-pressed", String(save.reducedMotion));
+        document.getElementById("sw-music").setAttribute("aria-checked", String(!save.musicMuted));
+        document.getElementById("sw-sfx").setAttribute("aria-checked", String(!save.sfxMuted));
+        document.getElementById("sw-motion").setAttribute("aria-checked", String(save.reducedMotion));
+
+        var sfxBtn = document.getElementById("btn-mute-sfx");
+        var musBtn = document.getElementById("btn-mute-music");
+        sfxBtn.innerHTML = iconSvg(save.sfxMuted ? "sfxOff" : "sfxOn");
+        sfxBtn.classList.toggle("is-off", save.sfxMuted);
+        musBtn.innerHTML = iconSvg(save.musicMuted ? "musicOff" : "musicOn");
+        musBtn.classList.toggle("is-off", save.musicMuted);
+        Audio.sync();
+      }
+
+      /* -------------------- Level Select -------------------- */
+      function renderLevelSelect() {
+        var grid = document.getElementById("levels-grid");
+        grid.innerHTML = "";
+        var earned = 0;
+        var maxStars = PACK.length * 3;
+        PACK.forEach(function (entry, idx) {
+          var p = save.progress[entry.id];
+          var s = p ? p.stars : 0;
+          earned += s;
+          var card = document.createElement("button");
+          card.type = "button";
+          card.className = "lvl-card" + (s === 3 ? " perfect" : s > 0 ? " done" : "");
+          var starsHtml = [1, 2, 3].map(function (n) {
+            return '<span class="' + (n <= s ? "on" : "") + '">★</span>';
+          }).join("");
+          var mechHtml = (entry.mechanics === "basic" ? [] : entry.mechanics.split("+")).map(function (m) {
+            return '<span class="mech-dot ' + m + '">' + m + '</span>';
+          }).join("");
+          var bestTxt = p ? ("Best " + p.bestMoves) : ("Par " + entry.par);
+          card.innerHTML =
+            '<div class="lvl-card-top">' +
+            '<span class="lvl-num">' + entry.order + '</span>' +
+            '<span class="lvl-stars" aria-label="' + s + ' of 3 stars">' + starsHtml + '</span>' +
+            '</div>' +
+            '<div class="lvl-name">' + escapeHtml(entry.title) + '</div>' +
+            '<div class="lvl-meta">' +
+            '<span class="mech-tags">' + (mechHtml || '<span class="mech-dot">roof</span>') + '</span>' +
+            '<span>' + bestTxt + '</span>' +
+            '</div>';
+          card.onclick = function () {
+            Audio.unlock();
+            startPackLevel(idx);
+          };
+          grid.appendChild(card);
+        });
+        document.getElementById("total-stars").textContent = "★ " + earned + " / " + maxStars;
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      /* -------------------- Loading & Playing -------------------- */
+      function stopReplay() {
+        if (replayTimer) { clearInterval(replayTimer); replayTimer = null; }
+        isReplaying = false;
+      }
+
+      function startPackLevel(idx) {
+        if (idx < 0 || idx >= PACK.length) return;
+        stopReplay();
+        currentLevelIdx = idx;
+        save.lastIndex = idx;
+        persist();
+        activeMeta = PACK[idx];
+        loadLevelText(activeMeta.raw, activeMeta);
+        showScreen("game");
+      }
+
+      function solveFromState(rows, sx, sy, sKeys) {
+        /* Fast BFS using HopRules.move to compute optimal remaining path (used for Par on custom levels & live Hint). */
+        var startKey = sx + "," + sy + "," + sKeys;
+        var q = [{ x: sx, y: sy, keys: sKeys, first: null, dist: 0 }];
+        var vis = new Set([startKey]);
+        var head = 0;
+        var dirs = ["U", "R", "D", "L"];
+        while (head < q.length && head < 20000) {
+          var cur = q[head++];
+          for (var i = 0; i < 4; i++) {
+            var d = dirs[i];
+            var m = R.move(rows, cur.x, cur.y, cur.keys, d);
+            if (!m) continue;
+            var f = cur.first || d;
+            if (m.goal) return { dir: f, dist: cur.dist + 1 };
+            var k = m.x + "," + m.y + "," + m.keys;
+            if (!vis.has(k)) {
+              vis.add(k);
+              q.push({ x: m.x, y: m.y, keys: m.keys, first: f, dist: cur.dist + 1 });
+            }
+          }
+        }
+        return null;
+      }
+
+      function loadLevelText(text, meta) {
+        stopReplay();
+        clearConfetti();
+        var parsed = R.parseLevel(text);
+        level = parsed;
+        if (meta) {
+          activeMeta = meta;
+        } else {
+          currentLevelIdx = -1;
+          var sAll = R.findAll(level.rows, "S"), kAll = R.findAll(level.rows, "K");
+          var sol = (sAll.length === 1 && kAll.length === 1) ? solveFromState(level.rows, sAll[0][0], sAll[0][1], "") : null;
+          activeMeta = {
+            id: level.id || "CUSTOM",
+            title: level.title || "Custom Rooftop",
+            par: sol ? sol.dist : null,
+            raw: text,
+            custom: true
+          };
+        }
+        document.getElementById("lvl-src").value = text;
+        resetLevelState();
+        resizeBoard();
+        drawAll();
+      }
+
+      function resetLevelState() {
+        stopReplay();
+        clearConfetti();
+        hintDir = null;
+        updateHintButtons();
+        if (!level) return;
+        var starts = R.findAll(level.rows, "S");
+        if (starts.length !== 1) {
+          state = null;
+          showToast("Level needs exactly one S (found " + starts.length + ").", true, 0);
+          updateHUD();
+          return;
+        }
+        state = { x: starts[0][0], y: starts[0][1], keys: "", moves: 0, goal: false, path: "" };
+        history = [];
+        facing = "R";
+        resetVisualState();
+        showToast("", false);
+        updateHUD();
+      }
+
+      function updateHUD() {
+        var titleEl = document.getElementById("game-title");
+        if (activeMeta) {
+          titleEl.textContent = (activeMeta.order ? (activeMeta.order + ". ") : "") + activeMeta.title;
+        }
+        var moves = state ? state.moves : 0;
+        var par = activeMeta && activeMeta.par ? activeMeta.par : null;
+        document.getElementById("hud-moves").textContent = moves;
+        document.getElementById("hud-par").textContent = par || "—";
+
+        var proj = par ? starsFor(moves, par) : 3;
+        var starSpans = document.getElementById("hud-stars").children;
+        for (var i = 0; i < 3; i++) starSpans[i].classList.toggle("on", i < proj);
+
+        ["r", "g", "b"].forEach(function (k) {
+          var slot = document.getElementById("slot-" + k);
+          slot.classList.toggle("held", !!(state && state.keys.indexOf(k) >= 0));
+        });
+
+        document.getElementById("btn-undo").disabled = !history.length || isReplaying || !!(state && state.goal);
+        document.getElementById("btn-hint").disabled = !state || state.goal || isReplaying;
+      }
+
+      function updateHintButtons() {
+        var btns = document.querySelectorAll(".dpad-btn");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("hint-glow", !!hintDir && btns[i].getAttribute("data-dir") === hintDir);
+        }
+      }
+
+      function requestHint() {
+        if (!state || state.goal || isReplaying) return;
+        Audio.unlock();
+        var sol = solveFromState(level.rows, state.x, state.y, state.keys);
+        if (!sol) {
+          hintDir = null;
+          updateHintButtons();
+          Audio.play("blocked");
+          showToast("No path from here — try Undo or Restart!", true, 2600);
+          return;
+        }
+        hintDir = sol.dir;
+        updateHintButtons();
+        Audio.play("ui");
+        var names = { U: "Up (▲)", R: "Right (▶)", D: "Down (▼)", L: "Left (◀)" };
+        showToast("Hint: move " + names[sol.dir] + " (" + sol.dist + " away)", false, 2600);
+      }
+
+      function doStep(d, fromReplay) {
+        if (!state || state.goal || !level) return false;
+        if (anyModalOpen() && !fromReplay) return false;
+        facing = d;
+        var res = R.move(level.rows, state.x, state.y, state.keys, d);
+        if (!res) {
+          triggerBlockedEffect(d);
+          Audio.play("blocked");
+          return false;
+        }
+        var prevState = { x: state.x, y: state.y, keys: state.keys, moves: state.moves, goal: state.goal, path: state.path };
+        history.push(prevState);
+
+        var gainedKey = "";
+        for (var i = 0; i < res.keys.length; i++) {
+          if (prevState.keys.indexOf(res.keys[i]) < 0) gainedKey = res.keys[i];
+        }
+
+        state = {
+          x: res.x,
+          y: res.y,
+          keys: res.keys,
+          moves: prevState.moves + 1,
+          goal: res.goal,
+          path: prevState.path + d
+        };
+        hintDir = null;
+        updateHintButtons();
+        lastMoveTime = performance.now();
+
+        triggerMoveEffect(prevState, state, d, res.trail, gainedKey);
+        updateHUD();
+
+        if (res.goal) {
+          handleWin();
+        }
+        return true;
+      }
+
+      function undoMove() {
+        if (!history.length || isReplaying || !state) return;
+        if (state.goal) return;
+        Audio.unlock();
+        var prev = history.pop();
+        state = prev;
+        hintDir = null;
+        updateHintButtons();
+        resetVisualState();
+        Audio.play("ui");
+        updateHUD();
+      }
+
+      function handleWin() {
+        stopReplay();
+        var par = activeMeta && activeMeta.par ? activeMeta.par : state.moves;
+        var earned = starsFor(state.moves, par);
+        var isBest = false;
+        var prevBest = null;
+
+        if (activeMeta && !activeMeta.custom) {
+          var prev = save.progress[activeMeta.id];
+          prevBest = prev ? prev.bestMoves : null;
+          if (!prev || state.moves < prev.bestMoves) {
+            isBest = true;
+            save.progress[activeMeta.id] = { bestMoves: state.moves, stars: earned, completed: true };
+            persist();
+          } else if (earned > prev.stars) {
+            save.progress[activeMeta.id].stars = earned;
+            persist();
+          }
+        }
+
+        Audio.play("win");
+        spawnConfetti();
+
+        setTimeout(function () {
+          if (!state || !state.goal) return;
+          document.getElementById("complete-sub").textContent = activeMeta ? activeMeta.title : "Custom Rooftop";
+          var starEls = document.getElementById("complete-stars").children;
+          for (var i = 0; i < 3; i++) {
+            starEls[i].classList.remove("on");
+            if (i < earned) {
+              void starEls[i].offsetWidth;
+              starEls[i].classList.add("on");
+            }
+          }
+          document.getElementById("complete-best").style.display = isBest && prevBest !== null ? "inline-block" : "none";
+          document.getElementById("comp-moves").textContent = state.moves;
+          document.getElementById("comp-par").textContent = activeMeta && activeMeta.par ? activeMeta.par : "—";
+          var bestShow = activeMeta && !activeMeta.custom && save.progress[activeMeta.id] ? save.progress[activeMeta.id].bestMoves : state.moves;
+          document.getElementById("comp-best").textContent = bestShow;
+          document.getElementById("comp-path").textContent = state.path || "—";
+          var nextBtn = document.getElementById("btn-next");
+          if (currentLevelIdx >= 0 && currentLevelIdx < PACK.length - 1) {
+            nextBtn.textContent = "Next Level →";
+            nextBtn.disabled = false;
+          } else if (currentLevelIdx === PACK.length - 1) {
+            nextBtn.textContent = "All Levels Complete! (Levels)";
+            nextBtn.disabled = false;
+          } else {
+            nextBtn.textContent = "Back to Levels";
+            nextBtn.disabled = false;
+          }
+          openModal("complete");
+        }, save.reducedMotion ? 160 : 520);
+      }
+
+      function startReplay(pathRaw) {
+        var clean = String(pathRaw || "").toUpperCase().replace(/[^URDL]/g, "");
+        if (!level) return;
+        if (!clean) { showToast("Enter moves using U, R, D, L.", true, 2200); return; }
+        closeAllModals();
+        showScreen("game");
+        resetLevelState();
+        if (!state) return;
+        isReplaying = true;
+        updateHUD();
+        showToast("Replaying: " + clean, false, 0);
+        var idx = 0;
+        replayTimer = setInterval(function () {
+          if (!state || state.goal || idx >= clean.length) {
+            stopReplay();
+            if (state && !state.goal) showToast("Replay finished (" + state.moves + " moves).", false, 2000);
+            updateHUD();
+            return;
+          }
+          var d = clean.charAt(idx++);
+          var ok = doStep(d, true);
+          if (!ok) {
+            stopReplay();
+            showToast("Blocked at move " + idx + " (" + d + ").", true, 3000);
+            updateHUD();
+          }
+        }, save.reducedMotion ? 200 : 250);
+      }
+
+      /* -------------------- Procedural Art & Visual State -------------------- */
+      var tileSize = 44, boardPad = 14;
+      var vis = {
+        x: 0, y: 0, sx: 1, sy: 1, hopZ: 0,
+        anim: null, shake: 0, shakeDir: "R",
+        blockedFlash: 0, blockedX: 0, blockedY: 0,
+        particles: [], ripples: [], gateOpen: {},
+        scarfAngle: Math.PI
+      };
+      var confetti = [];
+      var rainDrops = [];
+      var bgBuildings = [];
+      var lastFrameT = performance.now();
+
+      function hash2(x, y) {
+        var n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+        return n - Math.floor(n);
+      }
+
+      function roundRectPath(c, x, y, w, h, r) {
+        var rr = Math.min(r, w / 2, h / 2);
+        c.beginPath();
+        c.moveTo(x + rr, y);
+        c.arcTo(x + w, y, x + w, y + h, rr);
+        c.arcTo(x + w, y + h, x, y + h, rr);
+        c.arcTo(x, y + h, x, y, rr);
+        c.arcTo(x, y, x + w, y, rr);
+        c.closePath();
+      }
+
+      function drawKeyShape(c, shape, cx, cy, r) {
+        c.beginPath();
+        if (shape === "diamond") {
+          c.moveTo(cx, cy - r * 1.1);
+          c.lineTo(cx + r * 1.05, cy);
+          c.lineTo(cx, cy + r * 1.1);
+          c.lineTo(cx - r * 1.05, cy);
+          c.closePath();
+        } else if (shape === "triangle") {
+          c.moveTo(cx, cy - r * 1.05);
+          c.lineTo(cx + r * 1.08, cy + r * 0.85);
+          c.lineTo(cx - r * 1.08, cy + r * 0.85);
+          c.closePath();
+        } else {
+          c.arc(cx, cy, r * 0.92, 0, Math.PI * 2);
+        }
+      }
+
+      function initBackdropScene() {
+        rainDrops = [];
+        for (var i = 0; i < 95; i++) {
+          rainDrops.push({
+            x: Math.random(),
+            y: Math.random(),
+            len: 12 + Math.random() * 18,
+            spd: 0.42 + Math.random() * 0.35,
+            alpha: 0.08 + Math.random() * 0.16
+          });
+        }
+        bgBuildings = [];
+        var bx = -0.02;
+        while (bx < 1.08) {
+          var bw = 0.045 + Math.random() * 0.075;
+          var bh = 0.10 + Math.random() * 0.24;
+          var kind = Math.random();
+          var wins = [];
+          var cols = Math.max(1, Math.floor(bw * 48));
+          var rows = Math.max(1, Math.floor(bh * 24));
+          for (var ry = 0; ry < rows; ry++) {
+            for (var rx = 0; rx < cols; rx++) {
+              if (Math.random() < 0.26) wins.push({ rx: (rx + 0.5) / cols, ry: (ry + 0.6) / rows, warm: Math.random() < 0.78 });
+            }
+          }
+          bgBuildings.push({ x: bx, w: bw, h: bh, dome: kind > 0.82, tank: kind < 0.3, wins: wins });
+          bx += bw - 0.006;
+        }
+      }
+
+      function drawBackdrop(now) {
+        var W = window.innerWidth, H = window.innerHeight;
+        var g = bgCtx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, "#142437");
+        g.addColorStop(0.46, "#24415b");
+        g.addColorStop(0.76, "#436073");
+        g.addColorStop(0.94, "#9d725b");
+        g.addColorStop(1, "#c87f4f");
+        bgCtx.fillStyle = g;
+        bgCtx.fillRect(0, 0, W, H);
+
+        var t = save.reducedMotion ? 0 : now * 0.001;
+
+        // Soft monsoon moon halo behind clouds
+        var mx = W * 0.78, my = H * 0.19;
+        var mg = bgCtx.createRadialGradient(mx, my, 4, mx, my, Math.min(W, H) * 0.22);
+        mg.addColorStop(0, "rgba(255, 237, 198, 0.32)");
+        mg.addColorStop(0.45, "rgba(255, 215, 160, 0.09)");
+        mg.addColorStop(1, "rgba(255, 215, 160, 0)");
+        bgCtx.fillStyle = mg;
+        bgCtx.fillRect(0, 0, W, H);
+
+        // Drifting low clouds
+        bgCtx.fillStyle = "rgba(18, 30, 46, 0.28)";
+        for (var ci = 0; ci < 5; ci++) {
+          var cx = ((ci * 0.27 + t * 0.004 * (ci % 2 ? 0.7 : 1)) % 1.3 - 0.15) * W;
+          var cy = H * (0.14 + (ci % 3) * 0.09);
+          bgCtx.beginPath();
+          bgCtx.ellipse(cx, cy, W * 0.16, 26 + (ci % 2) * 14, 0, 0, Math.PI * 2);
+          bgCtx.fill();
+        }
+
+        // Distant Indore rooftop skyline
+        bgCtx.fillStyle = "#182738";
+        bgBuildings.forEach(function (b) {
+          var x = b.x * W, bw = b.w * W, bh = b.h * H, y = H - bh;
+          bgCtx.fillStyle = "#192a3d";
+          bgCtx.fillRect(x, y, bw + 1, bh);
+          bgCtx.fillStyle = "#22364c";
+          bgCtx.fillRect(x, y, bw + 1, 3);
+          if (b.dome) {
+            bgCtx.fillStyle = "#192a3d";
+            bgCtx.beginPath();
+            bgCtx.arc(x + bw * 0.5, y, Math.min(bw * 0.34, 24), Math.PI, 0);
+            bgCtx.fill();
+          } else if (b.tank) {
+            bgCtx.fillStyle = "#111e2c";
+            bgCtx.fillRect(x + bw * 0.22, y - 12, Math.min(bw * 0.3, 18), 12);
+          }
+          b.wins.forEach(function (win) {
+            bgCtx.fillStyle = win.warm ? "rgba(255, 206, 120, 0.42)" : "rgba(155, 205, 240, 0.24)";
+            bgCtx.fillRect(x + win.rx * bw - 2, y + win.ry * bh - 3, 4, 6);
+          });
+        });
+
+        // Diagonal soft monsoon rain
+        var rainAlphaScale = save.reducedMotion ? 0.35 : 1;
+        bgCtx.lineWidth = 1.25;
+        for (var i = 0; i < rainDrops.length; i++) {
+          var d = rainDrops[i];
+          if (!save.reducedMotion) {
+            d.y += d.spd * 0.016;
+            d.x -= d.spd * 0.0038;
+            if (d.y > 1.05) { d.y = -0.05; d.x = Math.random() * 1.15; }
+            if (d.x < -0.05) { d.x = 1.05; }
+          }
+          var rx = d.x * W, ry = d.y * H;
+          bgCtx.strokeStyle = "rgba(205, 228, 248, " + (d.alpha * rainAlphaScale).toFixed(3) + ")";
+          bgCtx.beginPath();
+          bgCtx.moveTo(rx, ry);
+          bgCtx.lineTo(rx - d.len * 0.24, ry + d.len);
+          bgCtx.stroke();
+        }
+      }
+
+      function resetVisualState() {
+        vis.x = state ? state.x : 0;
+        vis.y = state ? state.y : 0;
+        vis.sx = 1;
+        vis.sy = 1;
+        vis.hopZ = 0;
+        vis.anim = null;
+        vis.shake = 0;
+        vis.blockedFlash = 0;
+        vis.particles = [];
+        vis.ripples = [];
+        vis.gateOpen = {};
+        if (level && state) {
+          ["r", "g", "b"].forEach(function (k) {
+            vis.gateOpen[k] = state.keys.indexOf(k) >= 0 ? 1 : 0;
+          });
+        }
+      }
+
+      function spawnSplash(gx, gy, count) {
+        if (save.reducedMotion) return;
+        var T = tileSize, cx = gx * T + T / 2, cy = gy * T + T / 2;
+        vis.ripples.push({ x: cx, y: cy, r: T * 0.14, maxR: T * 0.62, a: 0.9, lw: 2.2 });
+        for (var i = 0; i < count; i++) {
+          var ang = Math.random() * Math.PI * 2;
+          var spd = (0.7 + Math.random() * 1.4) * T;
+          vis.particles.push({
+            x: cx, y: cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - T * 0.55,
+            g: T * 3.6,
+            size: Math.max(2, T * (0.045 + Math.random() * 0.04)),
+            color: i % 2 === 0 ? "#dff4ff" : "#7ec4eb",
+            life: 0.85,
+            decay: 2.1 + Math.random() * 0.9
+          });
+        }
+      }
+
+      function spawnDust(gx, gy) {
+        if (save.reducedMotion) return;
+        var T = tileSize, cx = gx * T + T / 2, cy = gy * T + T * 0.72;
+        for (var i = 0; i < 6; i++) {
+          var ang = Math.PI * (0.1 + Math.random() * 0.8);
+          var spd = (0.35 + Math.random() * 0.55) * T;
+          vis.particles.push({
+            x: cx + (Math.random() - 0.5) * T * 0.2, y: cy,
+            vx: Math.cos(ang) * spd * (i % 2 ? 1 : -1),
+            vy: -Math.sin(ang) * spd * 0.4,
+            g: T * 0.6,
+            size: Math.max(2, T * 0.055),
+            color: "#f2e2c8",
+            life: 0.65,
+            decay: 2.2
+          });
+        }
+      }
+
+      function spawnKeySparkle(gx, gy, keyChar) {
+        if (save.reducedMotion) return;
+        var info = KEY_INFO[keyChar];
+        var T = tileSize, cx = gx * T + T / 2, cy = gy * T + T / 2;
+        vis.ripples.push({ x: cx, y: cy, r: T * 0.16, maxR: T * 0.9, a: 1, lw: 3 });
+        for (var i = 0; i < 16; i++) {
+          var ang = (i / 16) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+          var spd = (0.9 + Math.random() * 1.6) * T;
+          vis.particles.push({
+            x: cx, y: cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            g: T * 0.8,
+            size: Math.max(3, T * 0.085),
+            color: i % 3 === 0 ? "#ffe066" : info.color,
+            shape: i % 3 === 0 ? "diamond" : info.shape,
+            life: 1,
+            decay: 1.45 + Math.random() * 0.5
+          });
+        }
+      }
+
+      function triggerMoveEffect(prev, next, dir, trail, gainedKey) {
+        var pts = [[prev.x, prev.y]].concat(trail || [[next.x, next.y]]);
+        var isSlide = pts.length > 2 || (level && R.tile(level.rows, next.x, next.y) === "~");
+
+        if (save.reducedMotion) {
+          vis.x = next.x;
+          vis.y = next.y;
+          vis.sx = 1; vis.sy = 1; vis.hopZ = 0;
+          vis.anim = null;
+          if (gainedKey) {
+            vis.gateOpen[gainedKey] = 1;
+            Audio.play("key");
+            if (level && level.rows.join("").indexOf(gainedKey.toUpperCase()) >= 0) {
+              setTimeout(function () { Audio.play("gate"); }, 90);
+            }
+          } else {
+            Audio.play(isSlide ? "slide" : "hop");
+          }
+          return;
+        }
+
+        var segDur = pts.length > 2 ? Math.max(52, Math.min(82, 420 / (pts.length - 1))) : 165;
+        vis.anim = {
+          pts: pts,
+          seg: 0,
+          segT: 0,
+          segDur: segDur / 1000,
+          isSlide: pts.length > 2,
+          squashT: 0,
+          gainedKey: gainedKey,
+          keyTriggered: false,
+          lastWetIdx: -1
+        };
+        vis.sx = 0.84;
+        vis.sy = 1.18;
+
+        Audio.play(isSlide ? "slide" : "hop");
+
+        if (gainedKey) {
+          // Find which tile along trail held the key
+          for (var i = 1; i < pts.length; i++) {
+            if (level && R.tile(level.rows, pts[i][0], pts[i][1]) === gainedKey) {
+              vis.anim.keyTile = pts[i];
+              vis.anim.keySegIdx = i;
+              break;
+            }
+          }
+        }
+      }
+
+      function triggerBlockedEffect(d) {
+        var delta = R.DIRS[d];
+        vis.shake = 1;
+        vis.shakeDir = d;
+        vis.blockedFlash = 1;
+        vis.blockedX = state ? state.x + delta[0] : 0;
+        vis.blockedY = state ? state.y + delta[1] : 0;
+        if (!save.reducedMotion) {
+          vis.sx = (d === "L" || d === "R") ? 0.88 : 1.12;
+          vis.sy = (d === "L" || d === "R") ? 1.12 : 0.88;
+        }
+      }
+
+      function spawnConfetti() {
+        confetti = [];
+        if (save.reducedMotion) return;
+        var W = window.innerWidth, H = window.innerHeight;
+        var cols = ["#f59f00", "#e8590c", "#d63638", "#229443", "#2563eb", "#ffd43b", "#fff3d6"];
+        for (var i = 0; i < 90; i++) {
+          var fromLeft = i % 2 === 0;
+          confetti.push({
+            x: fromLeft ? W * (0.15 + Math.random() * 0.2) : W * (0.65 + Math.random() * 0.2),
+            y: H * 0.35 + Math.random() * 40,
+            vx: (fromLeft ? 1 : -1) * (110 + Math.random() * 240) + (Math.random() - 0.5) * 160,
+            vy: -(240 + Math.random() * 320),
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 11,
+            w: 7 + Math.random() * 7,
+            h: 5 + Math.random() * 6,
+            color: cols[i % cols.length],
+            life: 1
+          });
+        }
+      }
+      function clearConfetti() {
+        confetti = [];
+        cfCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+
+      function updateVisuals(dt) {
+        // Decay shake & blocked flash
+        vis.shake = Math.max(0, vis.shake - dt * 4.5);
+        vis.blockedFlash = Math.max(0, vis.blockedFlash - dt * 3.0);
+
+        // Smoothly spring squash/stretch back to 1,1
+        var spring = Math.min(1, dt * 15);
+        vis.sx += (1 - vis.sx) * spring;
+        vis.sy += (1 - vis.sy) * spring;
+
+        // Gate open animation
+        if (state && level) {
+          ["r", "g", "b"].forEach(function (k) {
+            var target = state.keys.indexOf(k) >= 0 ? 1 : 0;
+            var cur = vis.gateOpen[k] !== undefined ? vis.gateOpen[k] : target;
+            if (save.reducedMotion) vis.gateOpen[k] = target;
+            else vis.gateOpen[k] = cur + (target - cur) * Math.min(1, dt * 7.5);
+          });
+        }
+
+        // Active hop / slide animation
+        if (vis.anim) {
+          var a = vis.anim;
+          a.segT += dt / a.segDur;
+          while (a.segT >= 1 && a.seg < a.pts.length - 1) {
+            a.segT -= 1;
+            a.seg++;
+            var landed = a.pts[a.seg];
+            if (level && R.tile(level.rows, landed[0], landed[1]) === "~") {
+              spawnSplash(landed[0], landed[1], 7);
+            }
+            if (a.keyTile && !a.keyTriggered && a.seg >= a.keySegIdx) {
+              a.keyTriggered = true;
+              spawnKeySparkle(a.keyTile[0], a.keyTile[1], a.gainedKey);
+              Audio.play("key");
+              if (level && level.rows.join("").indexOf(a.gainedKey.toUpperCase()) >= 0) {
+                setTimeout(function () { Audio.play("gate"); }, 110);
+              }
+            }
+          }
+          if (a.seg >= a.pts.length - 1) {
+            var fin = a.pts[a.pts.length - 1];
+            vis.x = fin[0];
+            vis.y = fin[1];
+            vis.hopZ = 0;
+            // Landing squash!
+            vis.sx = a.isSlide ? 1.18 : 1.24;
+            vis.sy = a.isSlide ? 0.84 : 0.78;
+            if (level && R.tile(level.rows, fin[0], fin[1]) === "~") {
+              spawnSplash(fin[0], fin[1], 10);
+            } else {
+              spawnDust(fin[0], fin[1]);
+            }
+            if (a.keyTile && !a.keyTriggered) {
+              a.keyTriggered = true;
+              spawnKeySparkle(a.keyTile[0], a.keyTile[1], a.gainedKey);
+              Audio.play("key");
+              if (level && level.rows.join("").indexOf(a.gainedKey.toUpperCase()) >= 0) {
+                setTimeout(function () { Audio.play("gate"); }, 110);
+              }
+            }
+            vis.anim = null;
+          } else {
+            var p0 = a.pts[a.seg], p1 = a.pts[a.seg + 1];
+            var ease = a.isSlide ? a.segT : (a.segT < 0.5 ? 2 * a.segT * a.segT : 1 - Math.pow(-2 * a.segT + 2, 2) / 2);
+            vis.x = p0[0] + (p1[0] - p0[0]) * ease;
+            vis.y = p0[1] + (p1[1] - p0[1]) * ease;
+            vis.hopZ = a.isSlide ? Math.sin(a.segT * Math.PI) * 0.22 : Math.sin(a.segT * Math.PI);
+            if (a.isSlide && a.segT > 0.35 && a.lastWetIdx !== a.seg && level && R.tile(level.rows, p1[0], p1[1]) === "~") {
+              a.lastWetIdx = a.seg;
+              spawnSplash(p1[0], p1[1], 4);
+            }
+          }
+        } else if (state) {
+          vis.hopZ = 0;
+        }
+
+        // Random ambient rain ripples on puddles
+        if (currentScreen === "game" && level && !save.reducedMotion && Math.random() < dt * 2.8) {
+          var rows = level.rows;
+          var rx = Math.floor(Math.random() * rows[0].length);
+          var ry = Math.floor(Math.random() * rows.length);
+          if (rows[ry].charAt(rx) === "~") {
+            vis.ripples.push({
+              x: (rx + 0.2 + Math.random() * 0.6) * tileSize,
+              y: (ry + 0.2 + Math.random() * 0.6) * tileSize,
+              r: 1.5,
+              maxR: tileSize * (0.28 + Math.random() * 0.2),
+              a: 0.55,
+              lw: 1.4
+            });
+          }
+        }
+
+        // Update ripples
+        for (var i = vis.ripples.length - 1; i >= 0; i--) {
+          var rp = vis.ripples[i];
+          rp.r += dt * tileSize * 1.15;
+          rp.a = Math.max(0, 1 - rp.r / rp.maxR);
+          if (rp.r >= rp.maxR) vis.ripples.splice(i, 1);
+        }
+
+        // Update particles
+        for (var pi = vis.particles.length - 1; pi >= 0; pi--) {
+          var p = vis.particles[pi];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += (p.g || 0) * dt;
+          p.life -= p.decay * dt;
+          if (p.life <= 0) vis.particles.splice(pi, 1);
+        }
+
+        // Update confetti
+        if (confetti.length) {
+          var W = window.innerWidth, H = window.innerHeight;
+          cfCtx.clearRect(0, 0, W, H);
+          for (var ci = confetti.length - 1; ci >= 0; ci--) {
+            var c = confetti[ci];
+            c.vy += 460 * dt;
+            c.vx *= 0.992;
+            c.x += c.vx * dt;
+            c.y += c.vy * dt;
+            c.rot += c.vrot * dt;
+            if (c.y > H + 30) { confetti.splice(ci, 1); continue; }
+            cfCtx.save();
+            cfCtx.translate(c.x, c.y);
+            cfCtx.rotate(c.rot);
+            cfCtx.fillStyle = c.color;
+            cfCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+            cfCtx.restore();
+          }
+        }
+      }
+
+      function resizeBoard() {
+        if (!level || !level.rows.length) return;
+        var w = level.rows[0].length, h = level.rows.length;
+        var rect = boardStage.getBoundingClientRect();
+        var availW = Math.max(220, rect.width - 12);
+        var availH = Math.max(180, rect.height - 12);
+        if (window.innerWidth >= 780 && availW > 560) availW -= 110;
+        tileSize = Math.max(22, Math.min(62, Math.floor(Math.min((availW - 28) / w, (availH - 34) / h))));
+        boardPad = Math.max(10, Math.round(tileSize * 0.28));
+        var cssW = w * tileSize + boardPad * 2;
+        var cssH = h * tileSize + boardPad * 2 + 8;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cv.style.width = cssW + "px";
+        cv.style.height = cssH + "px";
+        cv.width = Math.round(cssW * dpr);
+        cv.height = Math.round(cssH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawRoofBase(c, x, y, T) {
+        var h = hash2(x, y);
+        var px = x * T, py = y * T;
+        // Warm sandstone terrace tile
+        var shade = Math.round((h - 0.5) * 14);
+        var r = 230 + shade, g = 204 + shade, b = 170 + Math.round(shade * 0.8);
+        c.fillStyle = "rgb(" + r + "," + g + "," + b + ")";
+        c.fillRect(px, py, T, T);
+
+        // Subtle tile bevel & mortar
+        c.strokeStyle = "rgba(130, 96, 62, 0.24)";
+        c.lineWidth = 1;
+        c.strokeRect(px + 0.5, py + 0.5, T - 1, T - 1);
+
+        // Tiny monsoon weathering speckles / damp corners
+        if (h > 0.62) {
+          c.fillStyle = "rgba(120, 102, 82, 0.10)";
+          c.beginPath();
+          c.ellipse(px + T * (0.28 + (h * 0.3)), py + T * 0.72, T * 0.24, T * 0.12, h, 0, Math.PI * 2);
+          c.fill();
+        } else if (h < 0.28) {
+          c.fillStyle = "rgba(255, 245, 228, 0.18)";
+          c.fillRect(px + 2, py + 2, T - 4, 2);
+        }
+      }
+
+      function drawWall(c, x, y, T) {
+        var px = x * T, py = y * T;
+        var h = hash2(x * 3.1, y * 1.7);
+        // Ground drop shadow
+        c.fillStyle = "rgba(42, 30, 20, 0.25)";
+        roundRectPath(c, px + T * 0.08, py + T * 0.16, T * 0.88, T * 0.82, T * 0.14);
+        c.fill();
+
+        if (h < 0.42) {
+          // Iconic ribbed rooftop water tank (Sintex style)
+          var isBlue = h < 0.18;
+          var body = isBlue ? "#2f6b99" : "#2f3842";
+          var bodyHi = isBlue ? "#4c8ec0" : "#495663";
+          var bodyDark = isBlue ? "#1d4464" : "#1c2229";
+          // Masonry plinth
+          c.fillStyle = "#8a7562";
+          roundRectPath(c, px + T * 0.07, py + T * 0.18, T * 0.86, T * 0.76, T * 0.1);
+          c.fill();
+          c.fillStyle = "#b09a82";
+          roundRectPath(c, px + T * 0.07, py + T * 0.10, T * 0.86, T * 0.76, T * 0.1);
+          c.fill();
+          // Tank cylinder
+          var cx = px + T * 0.5, cy = py + T * 0.44, rad = T * 0.34;
+          c.fillStyle = bodyDark;
+          c.beginPath(); c.arc(cx, cy + T * 0.09, rad, 0, Math.PI * 2); c.fill();
+          c.fillStyle = body;
+          c.beginPath(); c.arc(cx, cy, rad, 0, Math.PI * 2); c.fill();
+          // Rib rings
+          c.strokeStyle = bodyHi;
+          c.lineWidth = Math.max(1.2, T * 0.045);
+          c.beginPath(); c.arc(cx, cy, rad * 0.78, Math.PI * 0.9, Math.PI * 1.9); c.stroke();
+          // Tank lid
+          c.fillStyle = bodyDark;
+          c.beginPath(); c.arc(cx, cy, rad * 0.34, 0, Math.PI * 2); c.fill();
+          c.fillStyle = bodyHi;
+          c.beginPath(); c.arc(cx - rad * 0.05, cy - rad * 0.05, rad * 0.2, 0, Math.PI * 2); c.fill();
+        } else if (h < 0.78) {
+          // Raised sandstone / brick parapet block with capstone
+          c.fillStyle = "#5c4a3d";
+          roundRectPath(c, px + 2, py + T * 0.14, T - 4, T * 0.82, T * 0.12);
+          c.fill();
+          c.fillStyle = "#8a6d56";
+          roundRectPath(c, px + 2, py + 2, T - 4, T * 0.78, T * 0.12);
+          c.fill();
+          c.fillStyle = "#a3856b";
+          roundRectPath(c, px + T * 0.09, py + T * 0.09, T * 0.82, T * 0.58, T * 0.08);
+          c.fill();
+          // Brick seam lines
+          c.strokeStyle = "rgba(62, 42, 28, 0.32)";
+          c.lineWidth = 1;
+          c.beginPath();
+          c.moveTo(px + 4, py + T * 0.4); c.lineTo(px + T - 4, py + T * 0.4);
+          c.moveTo(px + T * 0.5, py + T * 0.09); c.lineTo(px + T * 0.5, py + T * 0.4);
+          c.moveTo(px + T * 0.28, py + T * 0.4); c.lineTo(px + T * 0.28, py + T * 0.67);
+          c.stroke();
+        } else {
+          // Concrete block with terracotta planter pots
+          c.fillStyle = "#585f6b";
+          roundRectPath(c, px + 2, py + T * 0.15, T - 4, T * 0.81, T * 0.12);
+          c.fill();
+          c.fillStyle = "#778190";
+          roundRectPath(c, px + 2, py + 2, T - 4, T * 0.77, T * 0.12);
+          c.fill();
+          // Terracotta pot with lush monsoon plant
+          var p1x = px + T * 0.34, p1y = py + T * 0.42;
+          c.fillStyle = "#b85a32";
+          c.beginPath(); c.arc(p1x, p1y, T * 0.19, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#3f8d4e";
+          c.beginPath(); c.arc(p1x - 2, p1y - 2, T * 0.13, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#5cb86b";
+          c.beginPath(); c.arc(p1x + 2, p1y - 4, T * 0.09, 0, Math.PI * 2); c.fill();
+          // Small secondary pot
+          var p2x = px + T * 0.69, p2y = py + T * 0.34;
+          c.fillStyle = "#c2693b";
+          c.beginPath(); c.arc(p2x, p2y, T * 0.13, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#489957";
+          c.beginPath(); c.arc(p2x, p2y - 1, T * 0.08, 0, Math.PI * 2); c.fill();
+        }
+      }
+
+      function drawPuddle(c, rows, x, y, T, t) {
+        var px = x * T, py = y * T;
+        var up = R.tile(rows, x, y - 1) === "~";
+        var dn = R.tile(rows, x, y + 1) === "~";
+        var lt = R.tile(rows, x - 1, y) === "~";
+        var rt = R.tile(rows, x + 1, y) === "~";
+        var padU = up ? 0 : 3, padD = dn ? 0 : 3, padL = lt ? 0 : 3, padR = rt ? 0 : 3;
+        var rx = px + padL, ry = py + padU;
+        var rw = T - padL - padR, rh = T - padU - padD;
+
+        // Slight rounded corners only where not touching another puddle tile
+        var rad = Math.min(T * 0.24, 11);
+        c.beginPath();
+        c.moveTo(rx + ((!up && !lt) ? rad : 0), ry);
+        c.lineTo(rx + rw - ((!up && !rt) ? rad : 0), ry);
+        if (!up && !rt) c.quadraticCurveTo(rx + rw, ry, rx + rw, ry + rad);
+        c.lineTo(rx + rw, ry + rh - ((!dn && !rt) ? rad : 0));
+        if (!dn && !rt) c.quadraticCurveTo(rx + rw, ry + rh, rx + rw - rad, ry + rh);
+        c.lineTo(rx + ((!dn && !lt) ? rad : 0), ry + rh);
+        if (!dn && !lt) c.quadraticCurveTo(rx, ry + rh, rx, ry + rh - rad);
+        c.lineTo(rx, ry + ((!up && !lt) ? rad : 0));
+        if (!up && !lt) c.quadraticCurveTo(rx, ry, rx + rad, ry);
+        c.closePath();
+
+        // Puddle fill with subtle monsoon sky reflection
+        var wg = c.createLinearGradient(rx, ry, rx + rw, ry + rh);
+        wg.addColorStop(0, "#6fb0d8");
+        wg.addColorStop(0.5, "#599ec9");
+        wg.addColorStop(1, "#498bb8");
+        c.fillStyle = wg;
+        c.fill();
+
+        // Inner damp rim
+        c.strokeStyle = "rgba(38, 86, 122, 0.34)";
+        c.lineWidth = 1.5;
+        c.stroke();
+
+        // Shimmer wave highlights
+        var phase = t * 1.9 + x * 1.1 + y * 0.9;
+        var ox = Math.sin(phase) * (T * 0.05);
+        c.strokeStyle = "rgba(225, 245, 255, 0.45)";
+        c.lineWidth = Math.max(1.2, T * 0.042);
+        c.lineCap = "round";
+        c.beginPath();
+        c.moveTo(px + T * 0.2 + ox, py + T * 0.34);
+        c.quadraticCurveTo(px + T * 0.48 + ox, py + T * 0.26, px + T * 0.72 + ox, py + T * 0.34);
+        c.stroke();
+        c.strokeStyle = "rgba(225, 245, 255, 0.28)";
+        c.beginPath();
+        c.moveTo(px + T * 0.28 - ox, py + T * 0.68);
+        c.quadraticCurveTo(px + T * 0.54 - ox, py + T * 0.61, px + T * 0.76 - ox, py + T * 0.68);
+        c.stroke();
+        c.lineCap = "butt";
+      }
+
+      function drawRamp(c, x, y, T, dir, t) {
+        var px = x * T, py = y * T;
+        var ang = { U: -Math.PI / 2, R: 0, D: Math.PI / 2, L: Math.PI }[dir];
+        c.save();
+        c.translate(px + T / 2, py + T / 2);
+        c.rotate(ang);
+
+        var hw = T * 0.46, hh = T * 0.44;
+        // Beveled amber wooden ramp base
+        var rg = c.createLinearGradient(-hw, 0, hw, 0);
+        rg.addColorStop(0, "#9c631c");
+        rg.addColorStop(0.55, "#cf8c2c");
+        rg.addColorStop(1, "#e6ac47");
+        c.fillStyle = rg;
+        roundRectPath(c, -hw, -hh, hw * 2, hh * 2, T * 0.14);
+        c.fill();
+        c.strokeStyle = "#6e420b";
+        c.lineWidth = 1.8;
+        c.stroke();
+
+        // Subtle plank grooves
+        c.strokeStyle = "rgba(90, 52, 8, 0.25)";
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(-hw * 0.3, -hh + 2); c.lineTo(-hw * 0.3, hh - 2);
+        c.moveTo(hw * 0.3, -hh + 2); c.lineTo(hw * 0.3, hh - 2);
+        c.stroke();
+
+        // Crisp double directional chevrons
+        var shift = save.reducedMotion ? 0 : ((t * 1.4) % 1) * T * 0.16;
+        c.lineCap = "round";
+        c.lineJoin = "round";
+        c.lineWidth = Math.max(2.6, T * 0.088);
+        c.strokeStyle = "rgba(255, 250, 232, 0.55)";
+        c.beginPath();
+        c.moveTo(-T * 0.22 + shift, -T * 0.18);
+        c.lineTo(-T * 0.02 + shift, 0);
+        c.lineTo(-T * 0.22 + shift, T * 0.18);
+        c.stroke();
+
+        c.strokeStyle = "#fffaf0";
+        c.beginPath();
+        c.moveTo(-T * 0.02, -T * 0.22);
+        c.lineTo(T * 0.22, 0);
+        c.lineTo(-T * 0.02, T * 0.22);
+        c.stroke();
+
+        c.restore();
+      }
+
+      function drawStart(c, x, y, T) {
+        var cx = x * T + T / 2, cy = y * T + T / 2, r = T * 0.34;
+        c.save();
+        c.translate(cx, cy);
+        c.strokeStyle = "rgba(182, 92, 42, 0.58)";
+        c.fillStyle = "rgba(255, 240, 214, 0.35)";
+        c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(0, -r); c.lineTo(r, 0); c.lineTo(0, r); c.lineTo(-r, 0);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        c.fillStyle = "rgba(182, 92, 42, 0.42)";
+        c.beginPath(); c.arc(0, 0, T * 0.08, 0, Math.PI * 2); c.fill();
+        c.restore();
+      }
+
+      function drawKeyTile(c, x, y, T, ch, held, t) {
+        var info = KEY_INFO[ch];
+        var cx = x * T + T / 2, cy = y * T + T / 2;
+        if (held) {
+          // Faint chalk mark where key was picked up
+          c.save();
+          c.globalAlpha = 0.25;
+          c.strokeStyle = info.dark;
+          c.lineWidth = 1.5;
+          c.setLineDash([3, 3]);
+          drawKeyShape(c, info.shape, cx, cy, T * 0.2);
+          c.stroke();
+          c.restore();
+          return;
+        }
+        var bob = save.reducedMotion ? 0 : Math.sin(t * 3.4 + x + y) * (T * 0.055);
+        // Warm glow halo
+        var halo = c.createRadialGradient(cx, cy + bob, 2, cx, cy + bob, T * 0.42);
+        halo.addColorStop(0, info.light + "88");
+        halo.addColorStop(1, info.color + "00");
+        c.fillStyle = halo;
+        c.beginPath(); c.arc(cx, cy + bob, T * 0.42, 0, Math.PI * 2); c.fill();
+
+        // Soft ground shadow
+        c.fillStyle = "rgba(40, 26, 16, 0.22)";
+        c.beginPath();
+        c.ellipse(cx, cy + T * 0.28, T * 0.2, T * 0.07, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.save();
+        c.translate(cx, cy + bob);
+        // Key shaft & teeth
+        c.fillStyle = info.color;
+        c.strokeStyle = info.dark;
+        c.lineWidth = Math.max(1.5, T * 0.04);
+        roundRectPath(c, -T * 0.055, T * 0.02, T * 0.11, T * 0.28, 2);
+        c.fill(); c.stroke();
+        c.fillRect(T * 0.04, T * 0.14, T * 0.11, T * 0.055);
+        c.fillRect(T * 0.04, T * 0.23, T * 0.09, T * 0.055);
+        // Distinct shaped bow (diamond / circle / triangle)
+        c.fillStyle = info.color;
+        drawKeyShape(c, info.shape, 0, -T * 0.1, T * 0.21);
+        c.fill();
+        c.strokeStyle = "#fff8eb";
+        c.lineWidth = Math.max(1.6, T * 0.045);
+        c.stroke();
+        c.strokeStyle = info.dark;
+        c.lineWidth = 1.1;
+        c.stroke();
+        // Center hole
+        c.fillStyle = "#fff8eb";
+        c.beginPath(); c.arc(0, info.shape === "triangle" ? -T * 0.06 : -T * 0.1, T * 0.055, 0, Math.PI * 2); c.fill();
+        c.restore();
+      }
+
+      function drawGate(c, x, y, T, ch) {
+        var k = ch.toLowerCase();
+        var info = KEY_INFO[k];
+        var px = x * T, py = y * T;
+        var openFrac = vis.gateOpen[k] !== undefined ? vis.gateOpen[k] : (state && state.keys.indexOf(k) >= 0 ? 1 : 0);
+
+        // Side stone pillars
+        c.fillStyle = "#6e6257";
+        c.fillRect(px + 1, py + 2, T * 0.14, T - 4);
+        c.fillRect(px + T * 0.86 - 1, py + 2, T * 0.14, T - 4);
+
+        if (openFrac < 0.98) {
+          var close = 1 - openFrac;
+          c.save();
+          c.globalAlpha = 0.2 + close * 0.8;
+          // Wrought-iron bars sliding outward toward pillars
+          c.strokeStyle = info.dark;
+          c.lineWidth = Math.max(2.5, T * 0.08);
+          for (var i = 0; i < 4; i++) {
+            var frac = (i + 0.5) / 4;
+            var baseX = px + T * (0.16 + frac * 0.68);
+            var targetX = i < 2 ? px + T * 0.12 : px + T * 0.88;
+            var bx = baseX + (targetX - baseX) * openFrac;
+            c.beginPath();
+            c.moveTo(bx, py + T * 0.08);
+            c.lineTo(bx, py + T * 0.92);
+            c.stroke();
+            c.strokeStyle = info.color;
+            c.lineWidth = Math.max(1.2, T * 0.035);
+            c.stroke();
+            c.strokeStyle = info.dark;
+            c.lineWidth = Math.max(2.5, T * 0.08);
+          }
+          // Horizontal latch bar
+          c.fillStyle = info.color;
+          c.fillRect(px + T * 0.1, py + T * 0.44, T * 0.8 * close, T * 0.12);
+          // Central shape-coded padlock plaque
+          if (close > 0.2) {
+            c.save();
+            c.translate(px + T / 2, py + T / 2);
+            c.scale(close, close);
+            c.fillStyle = "#fff8eb";
+            c.strokeStyle = info.dark;
+            c.lineWidth = 2;
+            c.beginPath(); c.arc(0, 0, T * 0.25, 0, Math.PI * 2); c.fill(); c.stroke();
+            c.fillStyle = info.color;
+            drawKeyShape(c, info.shape, 0, 0, T * 0.15);
+            c.fill();
+            c.restore();
+          }
+          c.restore();
+        } else {
+          // Subtle floor emblem when unlocked so player remembers which gate it was
+          c.save();
+          c.globalAlpha = 0.28;
+          c.fillStyle = info.color;
+          drawKeyShape(c, info.shape, px + T / 2, py + T / 2, T * 0.14);
+          c.fill();
+          c.restore();
+        }
+      }
+
+      function drawKite(c, x, y, T, t) {
+        var cx = x * T + T / 2, cy = y * T + T / 2;
+        var sway = save.reducedMotion ? 0 : Math.sin(t * 2.6) * 0.14;
+        var bob = save.reducedMotion ? 0 : Math.cos(t * 2.1) * (T * 0.06);
+
+        // Warm golden target glow
+        var glow = c.createRadialGradient(cx, cy, 2, cx, cy, T * 0.62);
+        glow.addColorStop(0, "rgba(255, 200, 75, 0.46)");
+        glow.addColorStop(1, "rgba(255, 160, 40, 0)");
+        c.fillStyle = glow;
+        c.beginPath(); c.arc(cx, cy, T * 0.62, 0, Math.PI * 2); c.fill();
+
+        // String pinned to bottom-left corner of roof tile
+        c.strokeStyle = "rgba(255, 248, 232, 0.8)";
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.moveTo(cx - T * 0.34, cy + T * 0.38);
+        c.quadraticCurveTo(cx - T * 0.14, cy + T * 0.28 + bob, cx + Math.sin(sway) * 4, cy + bob);
+        c.stroke();
+        // Wooden peg
+        c.fillStyle = "#6e4219";
+        c.beginPath(); c.arc(cx - T * 0.34, cy + T * 0.38, Math.max(2.2, T * 0.055), 0, Math.PI * 2); c.fill();
+
+        // Kite body (traditional patang)
+        c.save();
+        c.translate(cx, cy - T * 0.04 + bob);
+        c.rotate(sway + 0.12);
+        var r = T * 0.34;
+
+        // Tail triangle fluttering
+        var tailWave = save.reducedMotion ? 0 : Math.sin(t * 4.5) * 4;
+        c.fillStyle = "#f59f00";
+        c.strokeStyle = "#8c3300";
+        c.lineWidth = 1.3;
+        c.beginPath();
+        c.moveTo(0, r * 0.92);
+        c.lineTo(-r * 0.3 + tailWave, r * 1.36);
+        c.lineTo(r * 0.3 + tailWave, r * 1.36);
+        c.closePath();
+        c.fill(); c.stroke();
+
+        // Diamond halves
+        c.beginPath(); c.moveTo(0, -r); c.lineTo(r * 0.92, 0); c.lineTo(0, 0); c.closePath();
+        c.fillStyle = "#f59f00"; c.fill();
+        c.beginPath(); c.moveTo(0, -r); c.lineTo(-r * 0.92, 0); c.lineTo(0, 0); c.closePath();
+        c.fillStyle = "#e8590c"; c.fill();
+        c.beginPath(); c.moveTo(0, r); c.lineTo(r * 0.92, 0); c.lineTo(0, 0); c.closePath();
+        c.fillStyle = "#d63638"; c.fill();
+        c.beginPath(); c.moveTo(0, r); c.lineTo(-r * 0.92, 0); c.lineTo(0, 0); c.closePath();
+        c.fillStyle = "#f06d1a"; c.fill();
+
+        // Outer white trim
+        c.strokeStyle = "#fff5df";
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.moveTo(0, -r); c.lineTo(r * 0.92, 0); c.lineTo(0, r); c.lineTo(-r * 0.92, 0);
+        c.closePath();
+        c.stroke();
+
+        // Spine & curved kamaan bow
+        c.strokeStyle = "#fff3d0";
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.moveTo(0, -r); c.lineTo(0, r);
+        c.moveTo(-r * 0.9, 0); c.quadraticCurveTo(0, -r * 0.42, r * 0.9, 0);
+        c.stroke();
+        c.restore();
+      }
+
+      function drawChild(c, T, t) {
+        var px = vis.x * T + T / 2;
+        var py = vis.y * T + T / 2;
+        var shakeX = 0, shakeY = 0;
+        if (vis.shake > 0 && !save.reducedMotion) {
+          var amp = Math.sin(vis.shake * Math.PI * 6) * vis.shake * T * 0.14;
+          if (vis.shakeDir === "L" || vis.shakeDir === "R") shakeX = amp;
+          else shakeY = amp;
+        }
+
+        // Ground shadow separates during hop
+        var shScale = Math.max(0.55, 1 - vis.hopZ * 0.35);
+        c.fillStyle = "rgba(38, 26, 16, 0.32)";
+        c.beginPath();
+        c.ellipse(px + shakeX, py + shakeY + T * 0.25, T * 0.25 * shScale, T * 0.1 * shScale, 0, 0, Math.PI * 2);
+        c.fill();
+
+        var bodyY = py + shakeY - vis.hopZ * T * 0.42;
+        c.save();
+        c.translate(px + shakeX, bodyY);
+        c.scale(vis.sx, vis.sy);
+
+        // Flowing scarf / dupatta tail trailing behind
+        var scarfAng = { U: Math.PI / 2, D: -Math.PI / 2, L: 0, R: Math.PI }[facing];
+        var flutter = save.reducedMotion ? 0 : Math.sin(t * 7.2) * 0.22;
+        c.save();
+        c.rotate(scarfAng + flutter);
+        c.fillStyle = "#e03e36";
+        c.beginPath();
+        c.moveTo(0, -T * 0.06);
+        c.quadraticCurveTo(T * 0.22, -T * 0.14, T * 0.36, -T * 0.02);
+        c.quadraticCurveTo(T * 0.22, T * 0.08, 0, T * 0.06);
+        c.closePath();
+        c.fill();
+        c.restore();
+
+        // Little sandals / feet
+        c.fillStyle = "#5c3b28";
+        c.beginPath();
+        c.arc(-T * 0.1, T * 0.22, T * 0.065, 0, Math.PI * 2);
+        c.arc(T * 0.1, T * 0.22, T * 0.065, 0, Math.PI * 2);
+        c.fill();
+
+        // Bright marigold kurta body
+        c.fillStyle = "#f2a900";
+        c.strokeStyle = "#8a4d00";
+        c.lineWidth = Math.max(1.5, T * 0.04);
+        roundRectPath(c, -T * 0.2, -T * 0.06, T * 0.4, T * 0.28, T * 0.12);
+        c.fill(); c.stroke();
+
+        // Scarf collar
+        c.fillStyle = "#e03e36";
+        roundRectPath(c, -T * 0.19, -T * 0.08, T * 0.38, T * 0.09, T * 0.04);
+        c.fill();
+
+        // Head
+        c.fillStyle = "#c98b5b";
+        c.strokeStyle = "#5b351e";
+        c.lineWidth = Math.max(1.3, T * 0.035);
+        c.beginPath(); c.arc(0, -T * 0.15, T * 0.19, 0, Math.PI * 2); c.fill(); c.stroke();
+
+        // Dark windswept hair tuft
+        c.fillStyle = "#221a19";
+        c.beginPath();
+        c.arc(0, -T * 0.2, T * 0.185, Math.PI * 0.92, Math.PI * 2.08);
+        c.quadraticCurveTo(T * 0.06, -T * 0.14, -T * 0.18, -T * 0.17);
+        c.closePath();
+        c.fill();
+
+        // Expressive eyes looking in facing direction
+        var lookX = facing === "R" ? T * 0.05 : facing === "L" ? -T * 0.05 : 0;
+        var lookY = facing === "D" ? T * 0.03 : facing === "U" ? -T * 0.04 : 0;
+        if (facing !== "U") {
+          var blink = !save.reducedMotion && ((t % 3.8) > 3.66);
+          c.fillStyle = "#1c1310";
+          if (blink) {
+            c.fillRect(-T * 0.09 + lookX, -T * 0.13 + lookY, T * 0.05, 1.5);
+            c.fillRect(T * 0.04 + lookX, -T * 0.13 + lookY, T * 0.05, 1.5);
+          } else {
+            c.beginPath();
+            c.arc(-T * 0.065 + lookX, -T * 0.125 + lookY, T * 0.028, 0, Math.PI * 2);
+            c.arc(T * 0.065 + lookX, -T * 0.125 + lookY, T * 0.028, 0, Math.PI * 2);
+            c.fill();
+          }
+          // Subtle happy smile
+          if (state && state.goal) {
+            c.strokeStyle = "#5b351e";
+            c.lineWidth = 1.4;
+            c.beginPath(); c.arc(lookX, -T * 0.08 + lookY, T * 0.05, 0.15, Math.PI - 0.15); c.stroke();
+          }
+        }
+        c.restore();
+      }
+
+      function drawHintArrow(c, T, t) {
+        if (!hintDir || !state || state.goal) return;
+        var cx = state.x * T + T / 2, cy = state.y * T + T / 2;
+        var ang = { U: -Math.PI / 2, R: 0, D: Math.PI / 2, L: Math.PI }[hintDir];
+        var pulse = save.reducedMotion ? 0 : Math.sin(t * 7) * (T * 0.08);
+        c.save();
+        c.translate(cx, cy);
+        c.rotate(ang);
+        c.translate(T * 0.56 + pulse, 0);
+        c.fillStyle = "#ffd43b";
+        c.strokeStyle = "#8a4d00";
+        c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(T * 0.24, 0);
+        c.lineTo(-T * 0.08, -T * 0.2);
+        c.lineTo(-T * 0.02, 0);
+        c.lineTo(-T * 0.08, T * 0.2);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        c.restore();
+      }
+
+      function drawAll(now) {
+        if (!level) return;
+        var t = (now || performance.now()) * 0.001;
+        var rows = level.rows, w = rows[0].length, h = rows.length, T = tileSize;
+        var totalW = w * T + boardPad * 2, totalH = h * T + boardPad * 2;
+        ctx.clearRect(0, 0, totalW, totalH + 12);
+
+        var bx = 0, by = 0;
+        if (vis.shake > 0 && !save.reducedMotion) {
+          bx = Math.sin(vis.shake * Math.PI * 6) * vis.shake * 3.5;
+        }
+
+        ctx.save();
+        ctx.translate(bx, by);
+
+        // Outer rooftop masonry parapet slab & 3D drop extrusion
+        ctx.fillStyle = "#4d3c30";
+        roundRectPath(ctx, 2, 10, totalW - 4, totalH - 4, 14);
+        ctx.fill();
+        ctx.fillStyle = "#947961";
+        roundRectPath(ctx, 0, 0, totalW, totalH, 14);
+        ctx.fill();
+        ctx.strokeStyle = "#c2a98e";
+        ctx.lineWidth = 2;
+        roundRectPath(ctx, 1, 1, totalW - 2, totalH - 2, 13);
+        ctx.stroke();
+
+        // Inner recessed terrace border
+        ctx.save();
+        ctx.translate(boardPad, boardPad);
+        ctx.fillStyle = "#6c5644";
+        ctx.fillRect(-3, -3, w * T + 6, h * T + 6);
+
+        // Pass 1: base roofs & connected puddles
+        for (var y = 0; y < h; y++) {
+          for (var x = 0; x < w; x++) {
+            drawRoofBase(ctx, x, y, T);
+            if (rows[y].charAt(x) === "~") drawPuddle(ctx, rows, x, y, T, t);
+          }
+        }
+
+        // Pass 2: ripples on puddles / wet splashes
+        for (var ri = 0; ri < vis.ripples.length; ri++) {
+          var rp = vis.ripples[ri];
+          ctx.strokeStyle = "rgba(230, 248, 255, " + (rp.a * 0.72).toFixed(3) + ")";
+          ctx.lineWidth = Math.max(1, rp.lw);
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Pass 3: floor features (Start, Ramps, Keys, Gates, Kite, Walls)
+        for (var y2 = 0; y2 < h; y2++) {
+          for (var x2 = 0; x2 < w; x2++) {
+            var ch = rows[y2].charAt(x2);
+            if (ch === "S") drawStart(ctx, x2, y2, T);
+            else if (R.RAMP_DIR[ch]) drawRamp(ctx, x2, y2, T, R.RAMP_DIR[ch], t);
+            else if ("rgb".indexOf(ch) >= 0) drawKeyTile(ctx, x2, y2, T, ch, !!(state && state.keys.indexOf(ch) >= 0), t);
+            else if ("RGB".indexOf(ch) >= 0) drawGate(ctx, x2, y2, T, ch);
+            else if (ch === "K") drawKite(ctx, x2, y2, T, t);
+            else if (ch === "#") drawWall(ctx, x2, y2, T);
+          }
+        }
+
+        // Blocked-move soft red flash highlight
+        if (vis.blockedFlash > 0 && !save.reducedMotion) {
+          ctx.save();
+          ctx.globalAlpha = vis.blockedFlash * 0.55;
+          ctx.strokeStyle = "#e03131";
+          ctx.fillStyle = "rgba(224, 49, 49, 0.28)";
+          ctx.lineWidth = 3;
+          roundRectPath(ctx, vis.blockedX * T + 2, vis.blockedY * T + 2, T - 4, T - 4, 8);
+          ctx.fill(); ctx.stroke();
+          ctx.restore();
+        }
+
+        // Child character
+        if (state) drawChild(ctx, T, t);
+
+        // Particles (water splashes, key sparkles, dust puffs)
+        for (var pi = 0; pi < vis.particles.length; pi++) {
+          var p = vis.particles[pi];
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          if (p.shape) {
+            drawKeyShape(ctx, p.shape, p.x, p.y, p.size);
+            ctx.fill();
+          } else {
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // Live hint arrow
+        drawHintArrow(ctx, T, t);
+
+        ctx.restore();
+        ctx.restore();
+      }
+
+      function stepFrame(now) {
+        var dt = Math.min(0.05, Math.max(0.001, (now - lastFrameT) * 0.001));
+        lastFrameT = now;
+        updateVisuals(dt);
+        drawBackdrop(now);
+        if (currentScreen === "game" && level) drawAll(now);
+        requestAnimationFrame(stepFrame);
+      }
+
+      /* -------------------- Input handlers -------------------- */
+      function handleMoveInput(d) {
+        if (currentScreen !== "game" || anyModalOpen() || isReplaying) return;
+        Audio.unlock();
+        doStep(d, false);
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT")) return;
+        Audio.unlock();
+        if (e.key === "Escape" || e.key.toLowerCase() === "p") {
+          if (modals.load.classList.contains("active")) { closeAllModals(); return; }
+          if (currentScreen === "game" && !modals.complete.classList.contains("active")) {
+            if (modals.pause.classList.contains("active")) closeAllModals();
+            else openModal("pause");
+          }
+          return;
+        }
+        var dirMap = { ArrowUp: "U", ArrowRight: "R", ArrowDown: "D", ArrowLeft: "L", w: "U", W: "U", d: "R", D: "R", s: "D", S: "D", a: "L", A: "L" };
+        if (dirMap[e.key]) {
+          e.preventDefault();
+          handleMoveInput(dirMap[e.key]);
+        } else if (e.key === "z" || e.key === "Z") {
+          if (currentScreen === "game" && !anyModalOpen()) undoMove();
+        } else if (e.key === "Backspace" || e.key === "r" || e.key === "R") {
+          if (currentScreen === "game" && !anyModalOpen() && !isReplaying) {
+            e.preventDefault();
+            resetLevelState();
+            Audio.play("ui");
+          }
+        } else if (e.key === "h" || e.key === "H") {
+          if (currentScreen === "game" && !anyModalOpen()) requestHint();
+        }
+      });
+
+      // Swipe & tap-adjacent-tile on board canvas
+      var touchStart = null;
+      boardStage.addEventListener("pointerdown", function (e) {
+        Audio.unlock();
+        if (currentScreen !== "game" || anyModalOpen() || isReplaying) return;
+        touchStart = { x: e.clientX, y: e.clientY, t: performance.now(), fired: false };
+      });
+      boardStage.addEventListener("pointermove", function (e) {
+        if (!touchStart || touchStart.fired) return;
+        var dx = e.clientX - touchStart.x, dy = e.clientY - touchStart.y;
+        var dist = Math.hypot(dx, dy);
+        if (dist >= 28) {
+          touchStart.fired = true;
+          handleMoveInput(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "R" : "L") : (dy > 0 ? "D" : "U"));
+        }
+      });
+      boardStage.addEventListener("pointerup", function (e) {
+        if (touchStart && !touchStart.fired && state && !state.goal) {
+          var rect = cv.getBoundingClientRect();
+          var gx = Math.floor((e.clientX - rect.left - boardPad) / tileSize);
+          var gy = Math.floor((e.clientY - rect.top - boardPad) / tileSize);
+          var ddx = gx - state.x, ddy = gy - state.y;
+          if (Math.abs(ddx) + Math.abs(ddy) === 1) {
+            handleMoveInput(ddx === 1 ? "R" : ddx === -1 ? "L" : ddy === 1 ? "D" : "U");
+          }
+        }
+        touchStart = null;
+      });
+      boardStage.addEventListener("pointercancel", function () { touchStart = null; });
+
+      // D-pad buttons
+      document.querySelectorAll(".dpad-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          handleMoveInput(btn.getAttribute("data-dir"));
+        });
+      });
+
+      /* -------------------- UI button wiring -------------------- */
+      document.getElementById("btn-play").onclick = function () { Audio.unlock(); Audio.play("ui"); startPackLevel(nextUnfinishedIndex()); };
+      document.getElementById("btn-open-levels").onclick = function () { Audio.unlock(); Audio.play("ui"); showScreen("levels"); };
+      document.getElementById("btn-levels-back").onclick = function () { Audio.unlock(); Audio.play("ui"); showScreen("title"); };
+      document.getElementById("btn-game-levels").onclick = function () { Audio.unlock(); Audio.play("ui"); stopReplay(); showScreen("levels"); };
+      document.getElementById("btn-undo").onclick = undoMove;
+      document.getElementById("btn-restart").onclick = function () { Audio.unlock(); Audio.play("ui"); resetLevelState(); };
+      document.getElementById("btn-hint").onclick = requestHint;
+      document.getElementById("btn-pause").onclick = function () { Audio.unlock(); Audio.play("ui"); openModal("pause"); };
+      document.getElementById("btn-resume").onclick = function () { Audio.unlock(); Audio.play("ui"); closeAllModals(); };
+      document.getElementById("btn-pause-restart").onclick = function () { Audio.unlock(); Audio.play("ui"); closeAllModals(); resetLevelState(); };
+      document.getElementById("btn-pause-levels").onclick = function () { Audio.unlock(); Audio.play("ui"); stopReplay(); showScreen("levels"); };
+      document.getElementById("btn-pause-title").onclick = function () { Audio.unlock(); Audio.play("ui"); stopReplay(); showScreen("title"); };
+
+      document.getElementById("btn-next").onclick = function () {
+        Audio.unlock(); Audio.play("ui");
+        if (currentLevelIdx >= 0 && currentLevelIdx < PACK.length - 1) startPackLevel(currentLevelIdx + 1);
+        else showScreen("levels");
+      };
+      document.getElementById("btn-comp-retry").onclick = function () { Audio.unlock(); Audio.play("ui"); closeAllModals(); resetLevelState(); };
+      document.getElementById("btn-comp-levels").onclick = function () { Audio.unlock(); Audio.play("ui"); showScreen("levels"); };
+      document.getElementById("btn-comp-watch").onclick = function () { Audio.unlock(); startReplay(state ? state.path : ""); };
+      document.getElementById("btn-copy-path").onclick = function () {
+        var txt = state ? state.path : "";
+        if (navigator.clipboard && txt) {
+          navigator.clipboard.writeText(txt).then(function () { showToast("Path copied!", false, 1500); }).catch(function () { });
+        }
+      };
+
+      function toggleMusic() { Audio.unlock(); save.musicMuted = !save.musicMuted; persist(); syncPrefUI(); }
+      function toggleSfx() { Audio.unlock(); save.sfxMuted = !save.sfxMuted; persist(); syncPrefUI(); if (!save.sfxMuted) Audio.play("ui"); }
+      function toggleMotion() { Audio.unlock(); save.reducedMotion = !save.reducedMotion; persist(); syncPrefUI(); }
+
+      document.getElementById("chip-music").onclick = toggleMusic;
+      document.getElementById("chip-sfx").onclick = toggleSfx;
+      document.getElementById("chip-motion").onclick = toggleMotion;
+      document.getElementById("btn-mute-music").onclick = toggleMusic;
+      document.getElementById("btn-mute-sfx").onclick = toggleSfx;
+      document.getElementById("sw-music").onclick = toggleMusic;
+      document.getElementById("sw-sfx").onclick = toggleSfx;
+      document.getElementById("sw-motion").onclick = toggleMotion;
+
+      // Load / Replay modal
+      function openLoadModal() {
+        Audio.unlock();
+        document.getElementById("load-msg").textContent = "";
+        if (activeMeta && activeMeta.raw && !document.getElementById("lvl-src").value.trim()) {
+          document.getElementById("lvl-src").value = activeMeta.raw;
+        } else if (!document.getElementById("lvl-src").value.trim() && PACK[0]) {
+          document.getElementById("lvl-src").value = PACK[0].raw;
+        }
+        openModal("load");
+      }
+      document.getElementById("btn-open-load-title").onclick = openLoadModal;
+      document.getElementById("btn-open-load-levels").onclick = openLoadModal;
+      document.getElementById("btn-pause-load").onclick = openLoadModal;
+      document.getElementById("btn-load-close").onclick = closeAllModals;
+
+      document.getElementById("btn-use-current").onclick = function () {
+        if (activeMeta && activeMeta.raw) {
+          document.getElementById("lvl-src").value = activeMeta.raw;
+          document.getElementById("load-msg").className = "form-msg ok";
+          document.getElementById("load-msg").textContent = "Copied current level text.";
+        }
+      };
+      document.getElementById("btn-load-text").onclick = function () {
+        var msgEl = document.getElementById("load-msg");
+        try {
+          loadLevelText(document.getElementById("lvl-src").value, null);
+          msgEl.className = "form-msg ok";
+          msgEl.textContent = "Loaded!";
+          closeAllModals();
+          showScreen("game");
+        } catch (err) {
+          msgEl.className = "form-msg";
+          msgEl.textContent = String(err.message || err);
+        }
+      };
+      document.getElementById("btn-replay-path").onclick = function () {
+        var msgEl = document.getElementById("load-msg");
+        var txt = document.getElementById("lvl-src").value;
+        var p = document.getElementById("path-input").value.trim();
+        if (!p) { msgEl.className = "form-msg"; msgEl.textContent = "Type a path such as RRDL first."; return; }
+        try {
+          if (txt.trim() && (!activeMeta || txt.trim() !== (activeMeta.raw || "").trim())) {
+            loadLevelText(txt, null);
+          } else if (!level) {
+            loadLevelText(txt || (PACK[0] ? PACK[0].raw : ""), null);
+          }
+          startReplay(p);
+        } catch (err) {
+          msgEl.className = "form-msg";
+          msgEl.textContent = String(err.message || err);
+        }
+      };
+      document.getElementById("file-input").onchange = function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        var fr = new FileReader();
+        fr.onload = function () {
+          document.getElementById("lvl-src").value = fr.result;
+          document.getElementById("load-msg").className = "form-msg ok";
+          document.getElementById("load-msg").textContent = "File ready — click Load Level.";
+        };
+        fr.readAsText(f);
+      };
+      var srcArea = document.getElementById("lvl-src");
+      srcArea.addEventListener("dragover", function (e) { e.preventDefault(); });
+      srcArea.addEventListener("drop", function (e) {
+        e.preventDefault();
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (!f) return;
+        var fr = new FileReader();
+        fr.onload = function () { srcArea.value = fr.result; };
+        fr.readAsText(f);
+      });
+
+      window.addEventListener("resize", function () {
+        resizeBackdrop();
+        if (currentScreen === "game") { resizeBoard(); drawAll(); }
+      });
+
+      function resizeBackdrop() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        bgCv.width = Math.round(window.innerWidth * dpr);
+        bgCv.height = Math.round(window.innerHeight * dpr);
+        bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cfCv.width = Math.round(window.innerWidth * dpr);
+        cfCv.height = Math.round(window.innerHeight * dpr);
+        cfCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      /* Init */
+      initBackdropScene();
+      syncPrefUI();
+      resizeBackdrop();
+      if (PACK.length) {
+        currentLevelIdx = nextUnfinishedIndex();
+        activeMeta = PACK[currentLevelIdx];
+        level = R.parseLevel(activeMeta.raw);
+        resetLevelState();
+      }
+      requestAnimationFrame(stepFrame);
+    })();
+  </script>
+</body>
+
+</html>
